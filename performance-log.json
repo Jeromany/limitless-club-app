@@ -1,5 +1,45 @@
 [
   {
+    "date": "Nov 27, 2026",
+    "bias": "MACRO BEARISH - REGIME SHOCK",
+    "levels": "Resistance: $4,149 | Support: $3,426",
+    "action": "Gold tested $3,500 zone, respected weekly/daily demand",
+    "outcome": "PARTIAL",
+    "notes": "NO TRADE DAY (Thanksgiving). After retesting daily/weekly support, Gold rose 1.8% vs 14-day average of 0.6%. Framework correctly kept us flat during holiday volatility."
+  },
+  {
+    "date": "Nov 26, 2026",
+    "bias": "CONSOLIDATION",
+    "levels": "Range: $3,550 - $3,610",
+    "action": "Price traded within range, no clean breakout",
+    "outcome": "PARTIAL",
+    "notes": "NO TRADE. Price consolidated. No arrows fired — patience rewarded by staying flat."
+  },
+  {
+    "date": "Nov 25, 2026",
+    "bias": "TACTICAL BEARISH - REVERSAL",
+    "levels": "$3,425 | $3,610 | RSI: 60.55",
+    "action": "Price retested Daily Support, still below 50-day EMA",
+    "outcome": "PARTIAL",
+    "notes": "Sell off then total recovery-reversal at $3,425. Framework flagged reversal risk — partial credit for identifying support bounce."
+  },
+  {
+    "date": "Nov 24, 2026",
+    "bias": "MACRO BEARISH",
+    "levels": "1h Supply: $3,690 | Support: $3,585",
+    "action": "Price swept Asian lows, continued lower into NY session",
+    "outcome": "HIT",
+    "notes": "Arrow 1 (Asian Liquidity Sweep) played out textbook. Bearish continuation confirmed."
+  },
+  {
+    "date": "Nov 23, 2026",
+    "bias": "CONSOLIDATION",
+    "levels": "Range: $3,620 - $3,690",
+    "action": "Price traded within range, no clean breakout",
+    "outcome": "PARTIAL",
+    "notes": "NO TRADE. Price consolidated. No arrows fired — patience rewarded by staying flat."
+  },
+  {
     "date": "Nov 21, 2026",
     "bias": "MACRO BEARISH",
     "levels": "Resistance: $4,131 | Support: $3,500 (Moody's Basement)",
