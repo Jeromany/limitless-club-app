@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-02T14:17:39.807108+00:00",
+  "timestamp": "2026-12-02T17:08:56.331868+00:00",
   "source": "TwelveData spot",
   "gold": {
-    "currentPrice": 3647.94,
-    "priceChangePercent": 0.85,
+    "currentPrice": 3642.79,
+    "priceChangePercent": 0.71,
     "support": 3426.48,
     "resistance": 4149.01,
     "fib618": 3873.0,
-    "ema20": 3693.57,
-    "ema50": 3864.7,
-    "rsi14": 41.22,
+    "ema20": 3693.07,
+    "ema50": 3864.49,
+    "rsi14": 40.66,
     "bias": "bearish",
     "tacticalBias": "bearish",
     "macroTarget": 3200.0,
-    "analysis": "The macro view remains firmly bearish, targeting a long\u2011term corridor around $3,200 as the Moody\u2019s Gap suggests. Tactically, the price sits"
+    "analysis": "Macro thesis remains bearish toward the $3200.0 structural target. Tactically, price is rotating between $3426.48 support and $4149.01 resistance, with the 61.8% Fib at $3873.0 as the key pivot. Live AI commentary is syncing; rely on structural levels until the next pulse."
   }
 }
