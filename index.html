@@ -2,484 +2,651 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#000000">
-    <title>Limitless Journeys Club</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSIE | Institutional Discipline Layer</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        /* Unified Hub Styles */
+        .hub-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .tab-navigation { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 30px; 
+            flex-wrap: wrap;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 15px;
+        }
+        .tab-btn {
+            background: #1a1a1a;
+            color: #e0e0e0;
+            border: 1px solid #333;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: #FFD700;
+            color: #000;
+            border-color: #FFD700;
+        }
+        .tab-btn:hover:not(.active) {
+            background: #2a2a2a;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Academy Module Styles */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .module-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.3s;
+        }
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: #FFD700;
+        }
+        .module-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .module-number {
+            background: #FFD700;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .module-status {
+            font-size: 0.9em;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .status-completed { background: #4CAF50; color: white; }
+        .status-available { background: #2196F3; color: white; }
+        .status-locked { background: #f44336; color: white; }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .quiz-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        .quiz-question {
+            margin-bottom: 20px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .quiz-option {
+            background: #2a2a2a;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 1px solid #333;
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            border-color: #FFD700;
+        }
+        .quiz-option.correct {
+            background: #1a3a1a;
+            border-color: #4CAF50;
+        }
+        .quiz-option.incorrect {
+            background: #3a1a1a;
+            border-color: #f44336;
+        }
+        .explanation {
+            margin-top: 10px;
+            padding: 15px;
+            background: #1a2a3a;
+            border-left: 4px solid #2196F3;
+            border-radius: 0 5px 5px 0;
+            display: none;
+        }
+        .progress-bar {
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .certification-badge {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            margin-top: 30px;
+            display: none;
+        }
+        .certification-badge.show {
+            display: block;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+        
+        /* Transparency Tab Styles */
+        .transparency-frame {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: 8px;
+            background: #0a0a0a;
+        }
+        
+        /* Partners Tab Styles */
+        .partners-frame {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: 8px;
+            background: #0a0a0a;
+        }
+        
+        /* Dashboard Placeholder */
+        .dashboard-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            border: 1px dashed #333;
+        }
+        .dashboard-placeholder h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .tab-navigation {
+                flex-direction: column;
+            }
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-
-    <!-- MAIN APP CONTENT -->
-    <div id="main-app" class="main-app">
-        <header class="app-header">
-            <h1>LIMITLESS JOURNEYS</h1>
-            <p class="tagline">"Trade Without Limits"</p>
+    <div class="hub-container">
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h1 style="color: #FFD700; font-size: 2.5em; margin-bottom: 10px;">🏛️ JASAI STRUCTURAL INTELLIGENCE ENGINE</h1>
+            <p style="color: #888; font-style: italic;">Institutional Discipline Layer — Not Signals. Structure.</p>
+            <div style="margin-top: 15px; padding: 10px; background: #1a2a1a; border-radius: 5px; display: inline-block;">
+                <span style="color: #4CAF50;">●</span> Live Performance Log: <span id="live-stats">Loading...</span>
+            </div>
         </header>
 
-        <!-- WELCOME BANNER (new traders) -->
-<div id="welcomeBanner" style="background:#0d0d0d;border:1px solid #FFD700;border-radius:8px;padding:14px 16px;margin:12px auto;max-width:900px;color:#e0e0e0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;display:flex;align-items:center;gap:12px;justify-content:space-between;">
-  <div>
-    🆕 <strong style="color:#FFD700;">New to the desk?</strong>
-    Start with the <a href="checklist.html" style="color:#FFD700;">9-Rule Institutional Checklist</a>
-    — or ask Jasai anything in <strong>#ask-jasai</strong> on Discord.
-  </div>
-  <button onclick="document.getElementById('welcomeBanner').style.display='none';localStorage.setItem('lj_banner_seen','1');" style="background:none;border:none;color:#888;font-size:18px;cursor:pointer;">✕</button>
-</div>
-<script>
-  if (localStorage.getItem('lj_banner_seen') === '1') {
-    var b = document.getElementById('welcomeBanner'); if (b) b.style.display = 'none';
-  }
-</script>
-        
-        <!-- INNER CIRCLE FOMO BANNER -->
-<div class="card" style="border: 1px solid #FFD700; background: rgba(255, 215, 0, 0.08); margin-bottom: 20px;">
-    <h3 style="color: #FFD700; text-align: center; margin-bottom: 10px; font-size: 1.1rem;">🏛️ Jasai Structural Intelligence Engine</h3>
-    <p style="text-align: center; font-size: 0.9rem; color: #fff; line-height: 1.4;">
-        AI-powered institutional gold analysis. Real-time voice briefings • Branded charts • Zero predictions.
-        <br><strong>Limited to 6 Pilot Seats</strong> — 14 days of full access for $297 one-time.
-    </p>
-    <!-- Whop Pilot Link -->
-    <a href="https://jsie-14-day-pilot.whop.site/" target="_blank" class="whop-btn" style="background-color: #FFD700; color: #000; font-weight: bold; text-align: center; display: block; text-decoration: none; padding: 12px; margin-top: 15px; border-radius: 8px;">
-        Join the Pilot — $297 One-Time
-    </a>
-</div>
-        
-        <main class="app-content">
-            <section class="card daily-briefing">
-                <h2>📊 Daily Gold Briefing</h2>
-                <div id="briefing-content">
-                    <p class="loading">Loading today's analysis...</p>
-                </div>
-            </section>
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" onclick="openTab('overview')">Overview</button>
+            <button class="tab-btn" onclick="openTab('academy')">Academy</button>
+            <button class="tab-btn" onclick="openTab('dashboard')">Dashboard</button>
+            <button class="tab-btn" onclick="openTab('transparency')">Transparency</button>
+            <button class="tab-btn" onclick="openTab('partners')">Partners</button>
+        </nav>
 
-            <!-- ECONOMIC CALENDAR WIDGET -->
-            <section class="card calendar-card">
-                <h2>📅 High-Impact Economic Calendar</h2>
-                <p class="calendar-note">Filtered for USD events that move Gold (XAU)</p>
-                <p style="font-size: 0.75rem; color: #888; text-align: center; margin: 8px 0 12px 0; line-height: 1.4;">
-                    ℹ️ This calendar is forward-looking: events roll off once released. <br>
-                    Released events are summarized in today's Daily Briefing above.
+        <!-- OVERVIEW TAB -->
+        <div id="overview" class="tab-content active">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 20px;">
+                <div style="background: #1a1a1a; padding: 25px; border-radius: 8px; border-left: 4px solid #FFD700;">
+                    <h3 style="color: #FFD700; margin-bottom: 15px;">The 4 Arrows Framework</h3>
+                    <ol style="padding-left: 20px; line-height: 1.8;">
+                        <li><strong>Asian Liquidity Sweep:</strong> Never enter before the grab completes</li>
+                        <li><strong>Macro Bias Alignment:</strong> Trade only with the EMA stack direction</li>
+                        <li><strong>Golden Zone Patience:</strong> Wait for price at 61.8%-71.8% Fib + institutional zones</li>
+                        <li><strong>Execution Triggers:</strong> RSI divergence + clean rejection + no major news</li>
+                    </ol>
+                </div>
+                
+                <div style="background: #1a1a1a; padding: 25px; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                    <h3 style="color: #4CAF50; margin-bottom: 15px;">Why JSIE Is Different</h3>
+                    <ul style="padding-left: 20px; line-height: 1.8; list-style: none;">
+                        <li>✅ Public performance log with misses highlighted</li>
+                        <li>✅ Voice-first institutional briefings (Jasai)</li>
+                        <li>✅ White-label ready under your brand</li>
+                        <li>✅ Zero trade execution — pure intelligence layer</li>
+                        <li>✅ Certified academy with structured learning path</li>
+                    </ul>
+                </div>
+                
+                <div style="background: #1a1a1a; padding: 25px; border-radius: 8px; border-left: 4px solid #2196F3;">
+                    <h3 style="color: #2196F3; margin-bottom: 15px;">Start Your Journey</h3>
+                    <p style="margin-bottom: 20px; line-height: 1.6;">New to structural trading? Begin with the free academy preview. Already experienced? Jump straight to the pilot dashboard.</p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button onclick="openTab('academy')" style="background: #FFD700; color: #000; border: none; padding: 12px 24px; border-radius: 5px; font-weight: bold; cursor: pointer; flex: 1; min-width: 150px;">
+                            Start Academy
+                        </button>
+                        <button onclick="openTab('dashboard')" style="background: #2196F3; color: white; border: none; padding: 12px 24px; border-radius: 5px; font-weight: bold; cursor: pointer; flex: 1; min-width: 150px;">
+                            Pilot Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 25px; background: #1a1a1a; border-radius: 8px; text-align: center;">
+                <h3 style="color: #FFD700; margin-bottom: 15px;">Latest Structural Proof</h3>
+                <p style="margin-bottom: 20px;">December 1, 2026 — All 4 Arrows fired in 4 hours on XAUUSD</p>
+                <img src="assets/charts/proof_points/XAUUSD_4Arrows_Dec1_2026.png" alt="4 Arrows Confluence Chart" style="max-width: 100%; border-radius: 8px; border: 1px solid #333;">
+                <p style="margin-top: 15px; color: #888; font-size: 0.9em;">Education only. Not financial advice. Grace. Calmness. Clarity. Execution.</p>
+            </div>
+        </div>
+
+        <!-- ACADEMY TAB -->
+        <div id="academy" class="tab-content">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="color: #FFD700;">Sagittarius Chain Academy</h2>
+                <p style="color: #888;">Master the 4 Arrows of Structural Wisdom — certified upon completion</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="academy-progress"></div>
+                </div>
+                <p id="progress-text" style="color: #FFD700; font-weight: bold;">0% Complete</p>
+            </div>
+            
+            <div class="module-grid" id="module-container">
+                <!-- Modules injected by JavaScript -->
+            </div>
+            
+            <div class="certification-badge" id="certification-badge">
+                <h2 style="color: #FFD700; margin-bottom: 15px;">🏆 SAGITTARIUS CHAIN CERTIFIED</h2>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">You've mastered the 4 Arrows of Structural Wisdom</p>
+                <p style="color: #888;">Certificate ID: JSIE-<span id="cert-id"></span></p>
+                <button onclick="downloadCertificate()" style="margin-top: 20px; background: #FFD700; color: #000; border: none; padding: 12px 30px; border-radius: 5px; font-weight: bold; cursor: pointer;">
+                    Download Certificate
+                </button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD TAB -->
+        <div id="dashboard" class="tab-content">
+            <div class="dashboard-placeholder">
+                <h3>Pilot Dashboard</h3>
+                <p style="margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Access real-time structural briefings, live chart analysis, and personalized Jasai voice updates. 
+                    Requires active pilot key (LJ-XXXX-XXX).
                 </p>
-                <div class="tradingview-widget-container">
-                  <div class="tradingview-widget-container__widget"></div>
-                  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
-                  {
-                  "colorTheme": "dark",
-                  "isTransparent": true,
-                  "width": "100%",
-                  "height": "400",
-                  "locale": "en",
-                  "importanceFilter": "-1,0,1",
-                  "countryFilter": "us"
-                }
-                  </script>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                    <input type="text" id="pilot-key-input" placeholder="Enter your pilot key (e.g., LJ-GRZEGORZ-B01)" 
+                           style="padding: 12px; border-radius: 5px; border: 1px solid #333; background: #0a0a0a; color: white; width: 300px;">
+                    <button onclick="validatePilotKey()" style="background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 5px; font-weight: bold; cursor: pointer;">
+                        Access Dashboard
+                    </button>
                 </div>
-            </section>
+                <p style="margin-top: 20px; color: #888; font-size: 0.9em;">
+                    Don't have a key? <a href="#academy" onclick="openTab('academy')" style="color: #FFD700; text-decoration: underline;">Complete the free academy first</a> → then start your 14-day pilot.
+                </p>
+            </div>
+            
+            <div id="dashboard-content" style="display: none; margin-top: 30px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
+                        <h3 style="color: #FFD700; margin-bottom: 15px;">Today's Voice Briefing</h3>
+                        <audio controls style="width: 100%;">
+                            <source src="assets/audio/daily_briefing.mp3" type="audio/mpeg">
+                            Your browser does not support audio.
+                        </audio>
+                        <p style="margin-top: 15px; color: #888; font-size: 0.9em;">Generated at 5:30 AM AST daily</p>
+                    </div>
+                    
+                    <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
+                        <h3 style="color: #FFD700; margin-bottom: 15px;">Live Structural Chart</h3>
+                        <div id="chart-container" style="height: 300px; background: #0a0a0a; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #888;">
+                            Chart viewer loading...
+                        </div>
+                    </div>
+                    
+                    <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
+                        <h3 style="color: #FFD700; margin-bottom: 15px;">Your Progress</h3>
+                        <div id="user-progress" style="margin-top: 15px;">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            <section class="card menu">
-                <h2>🛠️ Tools</h2>
-                <button class="menu-btn" onclick="checkPremiumAccess('journal')">📓 Trading Journal</button>
-                <button class="menu-btn" onclick="checkPremiumAccess('fib')">📐 Fib Calculator</button>
-                <button class="menu-btn" onclick="checkPremiumAccess('asian')">🌏 Asian Session</button>
-                <button class="menu-btn" onclick="showScreen('roadmap-screen')">📺 Weekly Roadmap</button>
-                <button class="menu-btn" onclick="showScreen('warroom-screen')">🐻 Gold War Room</button>
-            </section>
-        </main>
+        <!-- TRANSPARENCY TAB -->
+        <div id="transparency" class="tab-content">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 style="color: #FFD700;">Public Performance Log</h2>
+                <p style="color: #888;">Every call. Every level. Hits and misses. No cherry-picking.</p>
+            </div>
+            <iframe src="performance.html" class="transparency-frame"></iframe>
+        </div>
 
-        <footer class="app-footer">
-            <p>© 2026 Limitless Journeys Club</p>
-            <p class="disclaimer-text">Limitless Journeys Club provides educational tools and market analysis. This is not financial advice. Trading forex and commodities carries a high level of risk.</p>
+        <!-- PARTNERS TAB -->
+        <div id="partners" class="tab-content">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 style="color: #FFD700;">White-Label Partnerships</h2>
+                <p style="color: #888;">Co-brand JSIE under your logo — institutional analysis for your community</p>
+            </div>
+            <iframe src="partners.html" class="partners-frame"></iframe>
+        </div>
+
+        <footer style="text-align: center; margin-top: 50px; padding: 30px; color: #666; font-size: 0.9em; border-top: 1px solid #333;">
+            <p>🏛️ Jasai Structural Intelligence Engine | Limitless Journeys</p>
+            <p>Educational tracking only. Not financial advice. Grace. Calmness. Clarity. Execution.</p>
+            <p style="margin-top: 10px;">Questions? Email: limitlessjourneys76@gmail.com</p>
         </footer>
     </div>
 
-    <!-- FIBONACCI CALCULATOR SCREEN -->
-    <div id="fib-screen" class="tool-screen">
-        <header class="tool-header">
-            <button class="back-btn" onclick="goBack()">← Back</button>
-            <h2> Fib Calculator</h2>
-        </header>
-        <main class="app-content">
-            <div class="card">
-                <div class="input-group">
-                    <label>Swing High ($)</label>
-                    <input type="number" id="fib-high" class="fib-input" placeholder="e.g., 4216.40" step="0.01">
-                </div>
-                <div class="input-group">
-                    <label>Swing Low ($)</label>
-                    <input type="number" id="fib-low" class="fib-input" placeholder="e.g., 3962.50" step="0.01">
-                </div>
-                <div class="input-group">
-                    <label>Trade Direction</label>
-                    <div class="toggle-group">
-                        <button class="toggle-btn active" id="btn-long" onclick="setDirection('long')">LONG</button>
-                        <button class="toggle-btn" id="btn-short" onclick="setDirection('short')">SHORT</button>
+    <script>
+        // Tab Navigation Logic
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            // Save last active tab to localStorage
+            localStorage.setItem('jsie_last_tab', tabName);
+        }
+
+        // Load last active tab on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastTab = localStorage.getItem('jsie_last_tab') || 'overview';
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.textContent.toLowerCase() === lastTab) {
+                    btn.click();
+                }
+            });
+            
+            // Initialize academy modules
+            initAcademy();
+            
+            // Load live stats
+            loadLiveStats();
+        });
+
+        // Academy Module System
+        let quizData = {};
+        let userProgress = JSON.parse(localStorage.getItem('jsie_academy_progress')) || {
+            completedModules: [],
+            quizScores: {},
+            certified: false
+        };
+
+        async function initAcademy() {
+            try {
+                const response = await fetch('quiz-data.json');
+                quizData = await response.json();
+                renderModules();
+                updateProgressBar();
+            } catch (err) {
+                console.error('Error loading quiz data:', err);
+                document.getElementById('module-container').innerHTML = 
+                    '<p style="text-align: center; color: #f44336; padding: 40px;">⚠️ Error loading academy modules. Please refresh or contact support.</p>';
+            }
+        }
+
+        function renderModules() {
+            const container = document.getElementById('module-container');
+            container.innerHTML = '';
+            
+            const modules = [
+                { id: 'module1', title: 'Arrow 1: Asian Liquidity Sweep', video: 'assets/videos/Module1_Arrow1.mp4' },
+                { id: 'module2', title: 'Arrow 2: Macro Bias Alignment', video: 'assets/videos/Module2_Arrow2.mp4' },
+                { id: 'module3', title: 'Arrow 3: Golden Zone Patience', video: 'assets/videos/Module3_Arrow3.mp4' },
+                { id: 'module4', title: 'Arrow 4: Execution Triggers', video: 'assets/videos/Module4_Arrow4.mp4' }
+            ];
+            
+            modules.forEach((module, index) => {
+                const isCompleted = userProgress.completedModules.includes(module.id);
+                const isUnlocked = index === 0 || userProgress.completedModules.includes(modules[index - 1].id);
+                const statusClass = isCompleted ? 'status-completed' : (isUnlocked ? 'status-available' : 'status-locked');
+                const statusText = isCompleted ? '✓ Completed' : (isUnlocked ? 'Available' : '🔒 Locked');
+                
+                const moduleHTML = `
+                    <div class="module-card ${!isUnlocked ? 'locked' : ''}" id="${module.id}-card">
+                        <div class="module-header">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <div class="module-number">${index + 1}</div>
+                                <h3 style="margin: 0; color: #FFD700;">${module.title}</h3>
+                            </div>
+                            <span class="module-status ${statusClass}">${statusText}</span>
+                        </div>
+                        
+                        <div class="video-container">
+                            <video controls ${!isUnlocked ? 'disabled' : ''}>
+                                <source src="${module.video}" type="video/mp4">
+                                Your browser does not support video.
+                            </video>
+                        </div>
+                        
+                        <div class="quiz-section" id="${module.id}-quiz" style="${!isUnlocked ? 'display: none;' : ''}">
+                            <h4 style="color: #FFD700; margin-bottom: 15px;">Knowledge Check (Pass 2/3 to unlock next module)</h4>
+                            <div id="${module.id}-questions"></div>
+                            <button onclick="submitQuiz('${module.id}')" id="${module.id}-submit" 
+                                    style="margin-top: 20px; background: #FFD700; color: #000; border: none; padding: 12px 24px; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%;">
+                                Submit Answers
+                            </button>
+                            <div id="${module.id}-result" style="margin-top: 15px; padding: 15px; border-radius: 5px; display: none;"></div>
+                        </div>
                     </div>
-                </div>
-                <button class="calculate-btn" onclick="calculateFib()">Calculate Levels</button>
-            </div>
-            <div id="fib-results" class="card">
-                <h3>🎯 Your Levels</h3>
-                <div class="fib-level"><span>0.0% (Start)</span> <span id="lvl-0" class="price">-</span></div>
-                <div class="fib-level"><span>50.0%</span> <span id="lvl-50" class="price">-</span></div>
-                <div class="fib-level golden-zone"><span>61.8% (Golden Zone)</span> <span id="lvl-618" class="price">-</span></div>
-                <div class="fib-level"><span>71.8% (Institutional)</span> <span id="lvl-718" class="price">-</span></div>
-                <div class="fib-level"><span>100.0% (Target)</span> <span id="lvl-100" class="price">-</span></div>
-            </div>
-        </main>
-    </div>
+                `;
+                container.innerHTML += moduleHTML;
+                
+                // Render quiz questions if unlocked
+                if (isUnlocked && quizData[module.id]) {
+                    renderQuizQuestions(module.id);
+                }
+            });
+        }
 
-    <!-- ASIAN SESSION TRACKER SCREEN -->
-    <div id="asian-screen" class="tool-screen">
-        <header class="tool-header">
-            <button class="back-btn" onclick="goBack()">← Back</button>
-            <h2> Asian Session Tracker</h2>
-        </header>
-        <main class="app-content">
-            <div class="card countdown-card">
-                <h3>⏰ Next Asian Session</h3>
-                <p id="session-status" class="session-status">Calculating...</p>
-                <div id="countdown-timer" class="countdown-timer">--:--:--</div>
-                <p class="session-note">Asian Session: 7:00 PM – 12:00 AM AST</p>
-            </div>
-            <div class="card">
-                <h3> Log Today's Asian Range</h3>
-                <div class="input-group">
-                    <label>Asian Session High ($)</label>
-                    <input type="number" id="asian-high" class="fib-input" placeholder="e.g., 4155.30" step="0.01">
-                </div>
-                <div class="input-group">
-                    <label>Asian Session Low ($)</label>
-                    <input type="number" id="asian-low" class="fib-input" placeholder="e.g., 4120.10" step="0.01">
-                </div>
-                <button class="calculate-btn" onclick="saveAsianRange()">Save Range</button>
-            </div>
-            <div id="asian-saved" class="card">
-                <h3>✅ Today's Saved Range</h3>
-                <div class="fib-level"><span>📈 Asian High</span> <span id="saved-high" class="price">-</span></div>
-                <div class="fib-level"><span>📉 Asian Low</span> <span id="saved-low" class="price">-</span></div>
-                <div class="fib-level golden-zone"><span>📏 Range Size</span> <span id="saved-range" class="price">-</span></div>
-                <button class="clear-btn" onclick="clearAsianRange()">Clear & Reset</button>
-            </div>
-            <div class="card rule-card">
-                <h3>⚠️ Limitless Rule</h3>
-                <p class="rule-text">Wait for a <strong>liquidity sweep</strong> of the Asian Session High or Low before seeking entries at key supply or demand zones.</p>
-            </div>
-        </main>
-    </div>
-
-    <!-- WEEKLY ROADMAP SCREEN -->
-<div id="roadmap-screen" class="tool-screen">
-    <header class="tool-header">
-        <button class="back-btn" onclick="goBack()">← Back</button>
-        <h2>📈 Weekly Roadmap</h2>
-    </header>
-    <main class="app-content">
-        <div class="card rule-card">
-            <h3>⚠️ Desk Rule</h3>
-            <p class="rule-text">Levels are zones, not buttons. Wait for candle confirmation at the level before acting. No confirmation = no trade.</p>
-        </div>
-        <div class="card" id="roadmap-video-card">
-            <h3>🎥 This Week's Analysis</h3>
-            <p style="text-align: center; margin-bottom: 20px;">Watch this week's Gold Roadmap breakdown on YouTube</p>
-        </div>
-        <div class="card" id="levels-card">
-            <h3>📌 Key Levels This Week</h3>
-        </div>
-    </main>
-</div>
-
-<!-- GOLD WAR ROOM SCREEN -->
-<div id="warroom-screen" class="tool-screen">
-    <header class="tool-header">
-        <button class="back-btn" onclick="goBack()">← Back</button>
-        <h2>🐻 Gold War Room</h2>
-    </header>
-    <main class="app-content">
-        <div class="card rule-card">
-            <h3>⚠️ War Room Rule</h3>
-            <p class="rule-text">Patience over participation. We don't gamble. We trade the structural reality.</p>
-        </div>
-        <div class="card" id="warroom-video-card">
-            <h3>🎬 Latest Episode</h3>
-            <p style="text-align: center; margin-bottom: 20px;">Weekly Gold market breakdown with institutional analysis</p>
-        </div>
-        <div class="card" id="warroom-battle-card">
-            <h3>📊 This Week's Battle</h3>
-        </div>
-    </main>
-</div>
-
-    <!-- TRADING JOURNAL SCREEN -->
-    <div id="journal-screen" class="tool-screen">
-        <header class="tool-header">
-            <button class="back-btn" onclick="goBack()">← Back</button>
-            <h2>📓 Trading Journal</h2>
-        </header>
-        <main class="app-content">
-            <div class="card">
-                <h3>📝 Log New Trade</h3>
-                <div class="input-group">
-                    <label>Date</label>
-                    <input type="date" id="trade-date" class="fib-input">
-                </div>
-                <div class="input-group">
-                    <label>Pair</label>
-                    <input type="text" id="trade-pair" class="fib-input" value="XAUUSD">
-                </div>
-                <div class="input-group">
-                    <label>Direction</label>
-                    <div class="toggle-group">
-                        <button class="toggle-btn active" id="dir-long" onclick="setTradeDirection('long')">LONG</button>
-                        <button class="toggle-btn" id="dir-short" onclick="setTradeDirection('short')">SHORT</button>
+        function renderQuizQuestions(moduleId) {
+            const container = document.getElementById(`${moduleId}-questions`);
+            const questions = quizData[moduleId];
+            
+            questions.forEach((q, qIndex) => {
+                const questionHTML = `
+                    <div class="quiz-question">
+                        <p><strong>Q${qIndex + 1}:</strong> ${q.question}</p>
+                        <div class="quiz-options">
+                            ${q.options.map((opt, optIndex) => `
+                                <div class="quiz-option" onclick="selectOption('${moduleId}', ${qIndex}, ${optIndex})" 
+                                     id="${moduleId}-q${qIndex}-opt${optIndex}">
+                                    ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="explanation" id="${moduleId}-q${qIndex}-explanation">
+                            <strong>Explanation:</strong> ${q.explanation}
+                        </div>
                     </div>
-                </div>
-                <div class="input-group">
-                    <label>Entry Price ($)</label>
-                    <input type="number" id="trade-entry" class="fib-input" step="0.01">
-                </div>
-                <div class="input-group">
-                    <label>Stop Loss ($)</label>
-                    <input type="number" id="trade-sl" class="fib-input" step="0.01">
-                </div>
-                <div class="input-group">
-                    <label>Take Profit ($)</label>
-                    <input type="number" id="trade-tp" class="fib-input" step="0.01">
-                </div>
-                <div class="input-group">
-                    <label>Outcome</label>
-                    <select id="trade-outcome" class="fib-input">
-                        <option value="pending">Pending</option>
-                        <option value="win">Win ✅</option>
-                        <option value="loss">Loss ❌</option>
-                        <option value="be">Break Even ⚖️</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>Notes</label>
-                    <textarea id="trade-notes" class="fib-input" rows="3" placeholder="What did you learn?"></textarea>
-                </div>
-                <button class="calculate-btn" onclick="saveTrade()">Save Trade</button>
-            </div>
-            <div id="trade-history" class="card">
-                <h3>📊 Trade History</h3>
-                <div id="trades-list"></div>
-                <button class="clear-btn" onclick="clearAllTrades()" style="margin-top: 20px;">Clear All Trades</button>
-            </div>
-        </main>
-    </div>
+                `;
+                container.innerHTML += questionHTML;
+            });
+        }
 
-    <!-- PREMIUM UPGRADE MODAL -->
-<div id="premium-modal" class="modal-overlay">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2>🔒 Premium Feature</h2>
-            <button class="close-modal" onclick="closePremiumModal()">×</button>
-        </div>
-        <div class="modal-body">
-            <p>Unlock the full <strong>Limitless Journeys Club</strong> experience.</p>
+        let selectedAnswers = {};
+
+        function selectOption(moduleId, questionIndex, optionIndex) {
+            if (!selectedAnswers[moduleId]) selectedAnswers[moduleId] = {};
+            selectedAnswers[moduleId][questionIndex] = optionIndex;
             
-            <div class="divider"><span>OR — ALREADY A MEMBER?</span></div>
-            <div style="border: 1px solid #FFD700; border-radius: 8px; padding: 14px; margin: 10px 0 15px 0; background: #0d0d0d;">
-                <p class="passcode-prompt" style="color: #FFD700; font-weight: bold; margin-bottom: 8px;">🔑 Member? Unlock instantly — no payment needed:</p>
-                <input type="password" id="passcode-input" class="fib-input" placeholder="Your member passcode" style="text-align: center; letter-spacing: 2px;">
-                <button class="calculate-btn" onclick="verifyPasscode()" style="margin-top: 10px; background-color: #333; color: #FFD700; border: 1px solid #FFD700; width: 100%;">Unlock</button>
-                <p id="passcode-error" class="pin-error" style="display: none; margin-top: 10px; color: #FF3D00;">Invalid passcode.</p>
-                <p style="font-size: 0.75rem; color: #888; margin-top: 8px;">Your personal key arrives in your welcome message. Type it once — this device stays unlocked.</p>
-            </div>
+            // Visual feedback
+            document.querySelectorAll(`[id^="${moduleId}-q${questionIndex}-opt"]`).forEach(el => {
+                el.style.borderColor = '#333';
+            });
+            document.getElementById(`${moduleId}-q${questionIndex}-opt${optionIndex}`).style.borderColor = '#FFD700';
+        }
 
-            <p style="text-align: center; color: #888; font-size: 0.85rem; margin: 10px 0;">Not a member yet? See what's inside:</p>
-            <ul class="premium-perks">
-                <li>✅ Advanced Trading Journal</li>
-                <li>✅ Golden Zone Fib Calculator</li>
-                <li>✅ Asian Session Range Tracker</li>
-                <li>✅ Weekly Gold Roadmap Access</li>
-                <li>✅ Gold War Room Access</li>
-            </ul>
-            <a href="https://payhip.com/b/2IJq7" target="_blank" class="payhip-btn">Upgrade Monthly — opens after the Founder close ($97/mo)</a>
-            <a href="https://payhip.com/b/puVSQ" target="_blank" class="payhip-btn" style="color: #1a1a1a; font-weight: 800; margin-top: 10px; border: 2px solid #1a1a1a;">⭐ BEST VALUE — Get Lifetime Access - $97</a>
-        </div>
-    </div>
-</div>
-
-    <script src="script.js"></script>
-</body>
-</html>
-
-<script>
-    async function loadBriefing() {
-        try {
-            // Fetches the file we just generated via GitHub Actions
-            const response = await fetch('https://raw.githubusercontent.com/jeromany/limitless-club-app/main/daily-briefing.json?t=' + new Date().getTime());
-            const data = await response.json();
+        function submitQuiz(moduleId) {
+            const questions = quizData[moduleId];
+            let score = 0;
             
-            const gold = data.gold;
-            const sign = gold.priceChangePercent > 0 ? '+' : '';
+            questions.forEach((q, qIndex) => {
+                const selected = selectedAnswers[moduleId]?.[qIndex];
+                const explanationEl = document.getElementById(`${moduleId}-q${qIndex}-explanation`);
+                
+                if (selected !== undefined) {
+                    const optionEls = document.querySelectorAll(`[id^="${moduleId}-q${qIndex}-opt"]`);
+                    optionEls.forEach((el, idx) => {
+                        if (idx === q.correct) {
+                            el.classList.add('correct');
+                        } else if (idx === selected && selected !== q.correct) {
+                            el.classList.add('incorrect');
+                        }
+                    });
+                    
+                    if (selected === q.correct) score++;
+                    explanationEl.style.display = 'block';
+                }
+            });
             
-            const html = `
-                <h3 style="color: #FFD700; margin-bottom: 10px;">Gold Update: $${gold.currentPrice} (${sign}${gold.priceChangePercent}%)</h3>
-                <p style="line-height: 1.6;">${gold.analysis}</p>
-                <p style="font-size: 0.8rem; color: #888; margin-top: 15px;">Last updated: ${new Date(data.timestamp).toLocaleString()}</p>
+            const resultEl = document.getElementById(`${moduleId}-result`);
+            const passed = score >= 2;
+            
+            resultEl.style.display = 'block';
+            resultEl.style.background = passed ? '#1a3a1a' : '#3a1a1a';
+            resultEl.style.color = passed ? '#4CAF50' : '#f44336';
+            resultEl.innerHTML = `
+                <strong>${passed ? '✓ PASSED' : '✗ NOT PASSED'}</strong> — Score: ${score}/3<br>
+                ${passed ? 'Module unlocked! Proceed to next arrow.' : 'Review the explanations above and retry. Mastery requires patience.'}
             `;
             
-            // This targets the exact ID you already have in your HTML
-            document.getElementById('briefing-content').innerHTML = html;
-        } catch (error) {
-            console.error('Error loading briefing:', error);
-            document.getElementById('briefing-content').innerHTML = '<p>Market data temporarily unavailable.</p>';
+            if (passed && !userProgress.completedModules.includes(moduleId)) {
+                userProgress.completedModules.push(moduleId);
+                userProgress.quizScores[moduleId] = score;
+                localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
+                
+                setTimeout(() => {
+                    renderModules();
+                    updateProgressBar();
+                    
+                    // Check for certification
+                    if (userProgress.completedModules.length === 4 && !userProgress.certified) {
+                        userProgress.certified = true;
+                        localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
+                        showCertification();
+                    }
+                }, 1500);
+            }
         }
-    }
-    
-    // Run it when the page loads
-    loadBriefing();
-</script>
-<!-- JASAI STATIC WIDGET v3 -->
-<style>
-#jasai-launcher{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#D4AF37;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 15px rgba(212,175,55,0.4);z-index:9999;font-size:24px;color:#0B0B0C;font-weight:bold;}
-#jasai-window{position:fixed;bottom:90px;right:20px;width:340px;height:450px;background:#0B0B0C;border:1px solid #2a2a2a;border-radius:12px;display:none;flex-direction:column;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,0.5);font-family:Helvetica,Arial,sans-serif;}
-#jasai-header{padding:15px;background:#141414;border-bottom:1px solid #2a2a2a;border-radius:12px 12px 0 0;color:#D4AF37;font-size:14px;letter-spacing:1px;font-weight:bold;}
-#jasai-autospeak{float:right;background:none;border:1px solid #333;color:#8C6D1F;border-radius:4px;cursor:pointer;font-size:11px;padding:2px 6px;}
-#jasai-chat{flex:1;padding:15px;overflow-y:auto;color:#F4E9D0;font-size:13px;line-height:1.5;}
-.j-msg{margin-bottom:10px;padding:8px 12px;border-radius:8px;max-width:85%;word-wrap:break-word;}
-.j-bot{background:#1a1a1a;border:1px solid #2a2a2a;}
-.j-user{background:#D4AF37;color:#0B0B0C;margin-left:auto;text-align:right;}
-.j-speak{background:none;border:1px solid #333;color:#D4AF37;border-radius:4px;margin-left:8px;cursor:pointer;font-size:11px;padding:2px 6px;vertical-align:middle;}
-#jasai-input-area{padding:10px;border-top:1px solid #2a2a2a;display:flex;gap:8px;}
-#jasai-input{flex:1;background:#141414;border:1px solid #333;color:#F4E9D0;padding:8px;border-radius:6px;font-size:13px;outline:none;}
-#jasai-send{background:#D4AF37;color:#0B0B0C;border:none;padding:8px 15px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:13px;}
-</style>
 
-<div id="jasai-launcher" onclick="document.getElementById('jasai-window').style.display = document.getElementById('jasai-window').style.display === 'flex' ? 'none' : 'flex'">J</div>
-
-<div id="jasai-window">
-  <div id="jasai-header">JASAI // LIMITLESS DESK <button id="jasai-autospeak" onclick="toggleAuto()">AUTO OFF</button></div>
-  <div id="jasai-chat">
-    <div class="j-msg j-bot">I am Jasai. Ask me for a trend read, price, levels, or bias. (Data updates daily at 8 AM AST).</div>
-  </div>
-  <div id="jasai-input-area">
-    <input type="text" id="jasai-input" placeholder="Ask for a trend read..." onkeypress="if(event.key==='Enter')document.getElementById('jasai-send').click()">
-    <button id="jasai-send" onclick="jasaiSend()">SEND</button>
-  </div>
-</div>
-
-<script>
-const JASAI_DATA_URL = "https://raw.githubusercontent.com/Jeromany/limitless-club-app/main/daily-briefing.json";
-const JASAI_BRAIN_URL = "https://raw.githubusercontent.com/Jeromany/limitless-club-app/main/jasai_brain.json";
-let jasaiData = {};
-let jasaiBrain = { commands: [], fallback: "" };
-let jasaiAutoSpeak = false;
-
-async function loadJasai() {
-    try {
-        const res = await fetch(JASAI_DATA_URL);
-        const json = await res.json();
-        jasaiData = json.gold || {};
-    } catch (e) { console.error("Jasai data fetch failed", e); }
-}
-async function loadBrain() {
-    try {
-        const res = await fetch(JASAI_BRAIN_URL);
-        jasaiBrain = await res.json();
-    } catch (e) { console.error("Jasai brain fetch failed", e); }
-}
-loadJasai();
-loadBrain();
-
-function toggleAuto() {
-    jasaiAutoSpeak = !jasaiAutoSpeak;
-    document.getElementById('jasai-autospeak').textContent = jasaiAutoSpeak ? 'AUTO ON' : 'AUTO OFF';
-}
-
-// --- JASAI VOICE LOCK v1: male-preference picker (Sep 20) ---
-let jasaiVoice = null;
-const JASAI_VOICE_PREF = ["Andrew", "Alex", "Daniel", "David", "Guy",
-                          "Mark", "Ryan", "Brian", "Aaron", "Fred", "Male"];
-
-function pickJasaiVoice() {
-    if (!('speechSynthesis' in window)) return;
-    const voices = window.speechSynthesis.getVoices();
-    if (!voices.length) return;
-    for (let i = 0; i < JASAI_VOICE_PREF.length; i++) {          // pass 1: named males
-        const hit = voices.find(v => v.name.indexOf(JASAI_VOICE_PREF[i]) !== -1);
-        if (hit) { jasaiVoice = hit; return; }
-    }
-    const male = voices.find(v => /male/i.test(v.name) && /^en/i.test(v.lang)); // pass 2
-    if (male) { jasaiVoice = male; return; }
-    const en = voices.find(v => /^en/i.test(v.lang));            // pass 3: any English
-    if (en) jasaiVoice = en;
-}
-if ('speechSynthesis' in window) {
-    pickJasaiVoice();
-    window.speechSynthesis.onvoiceschanged = pickJasaiVoice;     // mobile loads voices late
-}
-
-function speakText(t) {
-    try {
-        if (!('speechSynthesis' in window)) { console.warn("Jasai: no speech engine here"); return; }
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(t);
-        u.rate = 1.0;
-        u.pitch = 0.9;          // a touch lower = desk tone, not chipmunk
-        u.volume = 1.0;
-        if (jasaiVoice) u.voice = jasaiVoice;
-        window.speechSynthesis.speak(u);
-    } catch (e) { console.error("Jasai speak failed", e); }
-}
-
-function jasaiSend() {
-    const input = document.getElementById('jasai-input');
-    const chat = document.getElementById('jasai-chat');
-    const prompt = input.value.trim();
-    if (!prompt) return;
-
-    const ub = document.createElement('div');
-    ub.className = 'j-msg j-user';
-    ub.textContent = prompt;
-    chat.appendChild(ub);
-    input.value = '';
-    chat.scrollTop = chat.scrollHeight;
-
-    const p = prompt.toLowerCase();
-    const price = jasaiData.currentPrice || 'pending';
-    const bias = jasaiData.bias || 'pending';
-    const sup = jasaiData.support || 'pending';
-    const res = jasaiData.resistance || 'pending';
-    const fib = jasaiData.fib618 || 'pending';
-    const discord = "https://discord.gg/BE7pTpbubk";
-
-    let reply = jasaiBrain.fallback || ("My static module tracks macro levels and infrastructure. For real-time trade management, ask me in the War Room: " + discord);
-
-    for (let i = 0; i < jasaiBrain.commands.length; i++) {
-        const cmd = jasaiBrain.commands[i];
-        let hit = false;
-        for (let k = 0; k < cmd.keywords.length; k++) {
-            if (p.indexOf(cmd.keywords[k]) !== -1) { hit = true; break; }
+        function updateProgressBar() {
+            const progress = (userProgress.completedModules.length / 4) * 100;
+            document.getElementById('academy-progress').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `${Math.round(progress)}% Complete`;
         }
-        if (hit) { reply = cmd.answer; break; }
-    }
 
-    reply = reply.split("${price}").join(price);
-    reply = reply.split("${bias}").join(bias);
-    reply = reply.split("${sup}").join(sup);
-    reply = reply.split("${res}").join(res);
-    reply = reply.split("${fib}").join(fib);
-    reply = reply.split("${discord}").join(discord);
-    reply = reply.split("${date}").join(new Date().toDateString());
-    reply = reply.split("${time}").join(new Date().toLocaleTimeString());
+        function showCertification() {
+            const badge = document.getElementById('certification-badge');
+            const certId = Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('cert-id').textContent = certId;
+            badge.classList.add('show');
+            localStorage.setItem('jsie_cert_id', certId);
+        }
 
-    setTimeout(function () {
-        const bb = document.createElement('div');
-        bb.className = 'j-msg j-bot';
-        bb.textContent = reply;
-        const btn = document.createElement('button');
-        btn.className = 'j-speak';
-        btn.textContent = 'SPEAK';
-        btn.onclick = function () { speakText(reply); };
-        bb.appendChild(btn);
-        chat.appendChild(bb);
-        chat.scrollTop = chat.scrollHeight;
-        if (jasaiAutoSpeak) speakText(reply);
-    }, 400);
-}
-</script>
-<!-- END JASAI WIDGET v3 -->
+        function downloadCertificate() {
+            alert('Certificate download feature coming soon! For now, screenshot this badge as proof of completion.');
+        }
+
+        // Live Stats Loader
+        async function loadLiveStats() {
+            try {
+                const response = await fetch('performance-log.json');
+                const data = await response.json();
+                const hits = data.filter(d => d.outcome === 'HIT').length;
+                const misses = data.filter(d => d.outcome === 'MISS').length;
+                const partials = data.filter(d => d.outcome === 'PARTIAL').length;
+                
+                document.getElementById('live-stats').innerHTML = 
+                    `${data.length} days tracked | <span style="color:#4CAF50">${hits} hits</span> | <span style="color:#f44336">${misses} misses</span> | <span style="color:#FF9800">${partials} partials</span>`;
+            } catch (err) {
+                document.getElementById('live-stats').textContent = 'Stats unavailable';
+            }
+        }
+
+        // Pilot Key Validation (Placeholder)
+        function validatePilotKey() {
+            const key = document.getElementById('pilot-key-input').value.trim();
+            if (!key) {
+                alert('Please enter your pilot key');
+                return;
+            }
+            
+            // In production, this would validate against your keys.sh system
+            // For now, simulate validation
+            if (key.startsWith('LJ-') && key.length > 8) {
+                document.querySelector('.dashboard-placeholder').style.display = 'none';
+                document.getElementById('dashboard-content').style.display = 'block';
+                localStorage.setItem('jsie_pilot_key', key);
+            } else {
+                alert('Invalid key format. Keys look like: LJ-NAME-X01');
+            }
+        }
+
+        // Auto-load dashboard if key exists
+        window.addEventListener('load', () => {
+            const savedKey = localStorage.getItem('jsie_pilot_key');
+            if (savedKey) {
+                document.getElementById('pilot-key-input').value = savedKey;
+                // Optional: auto-validate on load
+            }
+        });
+    </script>
+</body>
+</html>
