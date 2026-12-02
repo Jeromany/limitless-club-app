@@ -1,0 +1,82 @@
+{
+  "module1": [
+    {
+      "question": "When should you enter according to Arrow 1?",
+      "options": ["Before Asian session opens", "After liquidity sweep completes", "At market open"],
+      "correct": 1,
+      "explanation": "Arrow 1 requires waiting for the Asian high/low liquidity sweep to complete before entering. Entering before the sweep traps retail traders."
+    },
+    {
+      "question": "What does a clean Asia High Sweep look like?",
+      "options": ["Price breaks above Asian high and keeps rising", "Price wicks above Asian high then closes back below", "Price consolidates at Asian high"],
+      "correct": 1,
+      "explanation": "A valid sweep shows price wicking above the Asian high to grab liquidity, then rejecting back below — trapping breakout buyers."
+    },
+    {
+      "question": "Why avoid entering before the sweep completes?",
+      "options": ["Spreads are wider", "Institutions trap retail liquidity before reversing", "Volatility is too low"],
+      "correct": 1,
+      "explanation": "Institutions deliberately push price beyond Asian highs/lows to trigger retail stop losses before reversing direction. Patience avoids the trap."
+    }
+  ],
+  "module2": [
+    {
+      "question": "According to Arrow 2, when should you take shorts?",
+      "options": ["When RSI is overbought", "When 20 EMA < 50 EMA", "When price crosses VWAP"],
+      "correct": 1,
+      "explanation": "Arrow 2 states: trade only in direction of daily EMA stack. If 20 EMA sits below 50 EMA, bias is bearish — only take shorts."
+    },
+    {
+      "question": "What confirms bearish continuation per Arrow 2?",
+      "options": ["Price closes above EMA stack", "EMA Stack Rejection + Price below EMAs", "RSI divergence alone"],
+      "correct": 1,
+      "explanation": "Bearish continuation requires price failing to reclaim the EMA stack — repeated rejections at the 20 EMA while staying below the 50 EMA."
+    },
+    {
+      "question": "Why does EMA stack hierarchy matter more than single candles?",
+      "options": ["Candles are unreliable", "Institutions respect moving average confluence over individual price action", "EMAs predict future prices"],
+      "correct": 1,
+      "explanation": "Single candles can be noise. The EMA stack represents institutional consensus on trend direction — price respecting or rejecting this hierarchy reveals true bias."
+    }
+  ],
+  "module3": [
+    {
+      "question": "Where does Arrow 3 say to engage for entries?",
+      "options": ["At market open", "At 61.8%-71.8% Fibonacci zone + institutional supply/demand", "When RSI hits 50"],
+      "correct": 1,
+      "explanation": "Arrow 3: Golden Zone Patience. Only engage at the 61.8%-71.8% Fib retracement zone aligned with institutional supply (bearish) or demand (bullish)."
+    },
+    {
+      "question": "What does 'Golden Zone Patience' mean practically?",
+      "options": ["Enter immediately when price reaches Fib level", "Wait for retest + rejection at the zone before entering", "Ignore Fib levels entirely"],
+      "correct": 1,
+      "explanation": "Patience means waiting for price to reach the Golden Zone AND show rejection (wick + close away from zone) before entering. Chasing the initial touch gets trapped."
+    },
+    {
+      "question": "Why combine Fib zones with institutional supply/demand?",
+      "options": ["Fib levels work alone", "Confluence of multiple structural factors increases probability", "It looks professional"],
+      "correct": 1,
+      "explanation": "Fib zones alone attract retail traders. When aligned with institutional supply/demand blocks, they become high-probability reversal zones where smart money operates."
+    }
+  ],
+  "module4": [
+    {
+      "question": "What three conditions must align for Arrow 4 execution?",
+      "options": ["RSI divergence + clean candlestick rejection + no major news", "Volume spike + EMA cross + news event", "MACD crossover + Bollinger squeeze + earnings"],
+      "correct": 0,
+      "explanation": "Arrow 4 requires triple confirmation: RSI divergence (momentum shift), clean candlestick rejection (price action signal), and absence of major news within 2 hours (avoid volatility spikes)."
+    },
+    {
+      "question": "What does RSI divergence indicate in Arrow 4?",
+      "options": ["Price will reverse immediately", "Momentum is exhausting even if price makes new highs/lows", "RSI is broken"],
+      "correct": 1,
+      "explanation": "Bearish divergence: price makes higher high but RSI makes lower high = momentum exhaustion. Bullish divergence: price makes lower low but RSI makes higher low = selling pressure fading."
+    },
+    {
+      "question": "Why avoid trades during major news events per Arrow 4?",
+      "options": ["Spreads widen", "News invalidates technical structure temporarily", "Brokers halt trading"],
+      "correct": 1,
+      "explanation": "Major news (NFP, CPI, FOMC) creates liquidity voids that ignore technical structure. Arrow 4 explicitly excludes trades within 2 hours of high-impact news to preserve framework integrity."
+    }
+  ]
+}
