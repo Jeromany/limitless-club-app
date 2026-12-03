@@ -585,7 +585,16 @@
                 }, 1500);
             }
         }
-
+        
+                   // Add retry button if not passed
+                   if (!passed) {
+                      const retryBtn = document.createElement('button');
+                      retryBtn.textContent = '↻ Retry Quiz';
+                      retryBtn.style.cssText = 'margin-top: 15px; background: #2196F3; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold;';
+                      retryBtn.onclick = () => resetQuiz(moduleId);
+                      resultEl.appendChild(retryBtn);
+        }
+        
         function updateProgressBar() {
             const progress = (userProgress.completedModules.length / 4) * 100;
             document.getElementById('academy-progress').style.width = `${progress}%`;
@@ -647,6 +656,29 @@
                 // Optional: auto-validate on load
             }
         });
+
+            function resetQuiz(moduleId) {
+            delete selectedAnswers[moduleId];
+    
+                 document.querySelectorAll(`[id^="${moduleId}-q"]`).forEach(el => {
+                 el.classList.remove('correct', 'incorrect');
+                 el.style.borderColor = '#333';
+        });
+    
+                 document.querySelectorAll(`[id$="-explanation"]`).forEach(el => {
+                 if (el.id.startsWith(moduleId)) el.style.display = 'none';
+        });
+    
+                 const resultEl = document.getElementById(`${moduleId}-result`);
+                 resultEl.style.display = 'none';
+                 resultEl.innerHTML = '';
+    
+                 const submitBtn = document.getElementById(`${moduleId}-submit`);
+              if (submitBtn) {
+                 submitBtn.disabled = false;
+                 submitBtn.style.opacity = '1';
+            }
+          }
     </script>
 </body>
 </html>
