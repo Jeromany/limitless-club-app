@@ -534,66 +534,66 @@
         }
 
         function submitQuiz(moduleId) {
-            const questions = quizData[moduleId];
-            let score = 0;
-            
-            questions.forEach((q, qIndex) => {
-                const selected = selectedAnswers[moduleId]?.[qIndex];
-                const explanationEl = document.getElementById(`${moduleId}-q${qIndex}-explanation`);
-                
-                if (selected !== undefined) {
-                    const optionEls = document.querySelectorAll(`[id^="${moduleId}-q${qIndex}-opt"]`);
-                    optionEls.forEach((el, idx) => {
-                        if (idx === q.correct) {
-                            el.classList.add('correct');
-                        } else if (idx === selected && selected !== q.correct) {
-                            el.classList.add('incorrect');
-                        }
-                    });
-                    
-                    if (selected === q.correct) score++;
-                    explanationEl.style.display = 'block';
+    const questions = quizData[moduleId];
+    let score = 0;
+    
+    questions.forEach((q, qIndex) => {
+        const selected = selectedAnswers[moduleId]?.[qIndex];
+        const explanationEl = document.getElementById(`${moduleId}-q${qIndex}-explanation`);
+        
+        if (selected !== undefined) {
+            const optionEls = document.querySelectorAll(`[id^="${moduleId}-q${qIndex}-opt"]`);
+            optionEls.forEach((el, idx) => {
+                el.classList.remove('correct', 'incorrect');
+                if (idx === q.correct) {
+                    el.classList.add('correct');
+                } else if (idx === selected && selected !== q.correct) {
+                    el.classList.add('incorrect');
                 }
             });
             
-            const resultEl = document.getElementById(`${moduleId}-result`);
-            const passed = score >= 2;
-            
-            resultEl.style.display = 'block';
-            resultEl.style.background = passed ? '#1a3a1a' : '#3a1a1a';
-            resultEl.style.color = passed ? '#4CAF50' : '#f44336';
-            resultEl.innerHTML = `
-                <strong>${passed ? '✓ PASSED' : '✗ NOT PASSED'}</strong> — Score: ${score}/3<br>
-                ${passed ? 'Module unlocked! Proceed to next arrow.' : 'Review the explanations above and retry. Mastery requires patience.'}
-            `;
-            
-            if (passed && !userProgress.completedModules.includes(moduleId)) {
-                userProgress.completedModules.push(moduleId);
-                userProgress.quizScores[moduleId] = score;
-                localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
-                
-                setTimeout(() => {
-                    renderModules();
-                    updateProgressBar();
-                    
-                    // Check for certification
-                    if (userProgress.completedModules.length === 4 && !userProgress.certified) {
-                        userProgress.certified = true;
-                        localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
-                        showCertification();
-                    }
-                }, 1500);
-            }
+            if (selected === q.correct) score++;
+            explanationEl.style.display = 'block';
         }
+    });
+    
+    const resultEl = document.getElementById(`${moduleId}-result`);
+    const passed = score >= 2;
+    
+    resultEl.style.display = 'block';
+    resultEl.style.background = passed ? '#1a3a1a' : '#3a1a1a';
+    resultEl.style.color = passed ? '#4CAF50' : '#f44336';
+    resultEl.innerHTML = `
+        <strong>${passed ? '✓ PASSED' : '✗ NOT PASSED'}</strong> — Score: ${score}/3<br>
+        ${passed ? 'Module unlocked! Proceed to next arrow.' : 'Review the explanations above and retry. Mastery requires patience.'}
+    `;
+    
+    if (passed && !userProgress.completedModules.includes(moduleId)) {
+        userProgress.completedModules.push(moduleId);
+        userProgress.quizScores[moduleId] = score;
+        localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
         
-                   // Add retry button if not passed
-                   if (!passed) {
-                      const retryBtn = document.createElement('button');
-                      retryBtn.textContent = '↻ Retry Quiz';
-                      retryBtn.style.cssText = 'margin-top: 15px; background: #2196F3; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold;';
-                      retryBtn.onclick = () => resetQuiz(moduleId);
-                      resultEl.appendChild(retryBtn);
+        setTimeout(() => {
+            renderModules();
+            updateProgressBar();
+            
+            if (userProgress.completedModules.length === 4 && !userProgress.certified) {
+                userProgress.certified = true;
+                localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
+                showCertification();
+            }
+        }, 1500);
+    }
+    
+    // RETRY BUTTON LOGIC - ONLY SHOWS IF FAILED
+    if (!passed) {
+        const retryBtn = document.createElement('button');
+        retryBtn.textContent = '↻ Retry Quiz';
+        retryBtn.style.cssText = 'margin-top: 15px; background: #2196F3; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold;';
+        retryBtn.onclick = () => resetQuiz(moduleId);
+        resultEl.appendChild(retryBtn);
         }
+    }
         
         function updateProgressBar() {
             const progress = (userProgress.completedModules.length / 4) * 100;
@@ -657,28 +657,28 @@
             }
         });
 
-            function resetQuiz(moduleId) {
-            delete selectedAnswers[moduleId];
+        function resetQuiz(moduleId) {
+    delete selectedAnswers[moduleId];
     
-                 document.querySelectorAll(`[id^="${moduleId}-q"]`).forEach(el => {
-                 el.classList.remove('correct', 'incorrect');
-                 el.style.borderColor = '#333';
-        });
+    document.querySelectorAll(`[id^="${moduleId}-q"]`).forEach(el => {
+        el.classList.remove('correct', 'incorrect');
+        el.style.borderColor = '#333';
+    });
     
-                 document.querySelectorAll(`[id$="-explanation"]`).forEach(el => {
-                 if (el.id.startsWith(moduleId)) el.style.display = 'none';
-        });
+    document.querySelectorAll(`[id$="-explanation"]`).forEach(el => {
+        if (el.id.startsWith(moduleId)) el.style.display = 'none';
+    });
     
-                 const resultEl = document.getElementById(`${moduleId}-result`);
-                 resultEl.style.display = 'none';
-                 resultEl.innerHTML = '';
+    const resultEl = document.getElementById(`${moduleId}-result`);
+    resultEl.style.display = 'none';
+    resultEl.innerHTML = '';
     
-                 const submitBtn = document.getElementById(`${moduleId}-submit`);
-              if (submitBtn) {
-                 submitBtn.disabled = false;
-                 submitBtn.style.opacity = '1';
-            }
-          }
+    const submitBtn = document.getElementById(`${moduleId}-submit`);
+    if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+    }
+}
     </script>
 </body>
 </html>
