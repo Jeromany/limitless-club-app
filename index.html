@@ -225,6 +225,11 @@
             .module-grid {
                 grid-template-columns: 1fr;
             }
+            #jasai-console {
+                width: 90% !important;
+                right: 5% !important;
+                bottom: 80px !important;
+            }
         }
     </style>
 </head>
@@ -285,6 +290,16 @@
                 </div>
             </div>
             
+            <!-- PAYHIP CTA - OVERVIEW TAB -->
+            <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, #1a1a1a, #2a2a1a); border-radius: 8px; border: 1px solid #FFD700; text-align: center;">
+                <h3 style="color: #FFD700; margin-bottom: 10px;">🔥 Founder Pricing Ends Dec 13</h3>
+                <p style="margin-bottom: 15px; color: #e0e0e0;">Only 6 seats left at $197 with code <strong>FOUNDING5</strong> (regular $297)</p>
+                <a href="https://payhip.com/b/puVSQ" target="_blank" style="display: inline-block; background: #FFD700; color: #000; padding: 14px 32px; border-radius: 5px; font-weight: bold; text-decoration: none; margin: 5px; min-width: 200px;">
+                    Start 14-Day Pilot →
+                </a>
+                <p style="margin-top: 10px; font-size: 0.85em; color: #888;">Use code <strong>FOUNDING5</strong> at checkout • Keys delivered in &lt;2 minutes</p>
+            </div>
+            
             <div style="margin-top: 40px; padding: 25px; background: #1a1a1a; border-radius: 8px; text-align: center;">
                 <h3 style="color: #FFD700; margin-bottom: 15px;">Latest Structural Proof</h3>
                 <p style="margin-bottom: 20px;">December 1, 2026 — All 4 Arrows fired in 4 hours on XAUUSD</p>
@@ -316,6 +331,16 @@
                     Download Certificate
                 </button>
             </div>
+            
+            <!-- PAYHIP CTA - ACADEMY TAB (shows after certification) -->
+            <div id="academy-upsell" style="display: none; margin-top: 30px; padding: 25px; background: #1a2a1a; border-radius: 8px; border: 2px solid #4CAF50; text-align: center;">
+                <h3 style="color: #4CAF50; margin-bottom: 15px;">🎓 Certified? Now Execute With Confidence</h3>
+                <p style="margin-bottom: 20px; color: #e0e0e0;">Join traders already using JSIE's institutional discipline layer. Founder pricing ends Dec 13.</p>
+                <a href="https://payhip.com/b/puVSQ" target="_blank" style="display: inline-block; background: #4CAF50; color: white; padding: 14px 32px; border-radius: 5px; font-weight: bold; text-decoration: none; margin: 5px;">
+                    Claim Your Pilot Seat — $197
+                </a>
+                <p style="margin-top: 12px; font-size: 0.9em; color: #888;">Code: <strong>FOUNDING5</strong> • 6 seats remaining • Auto-key delivery in &lt;2 minutes</p>
+            </div>
         </div>
 
         <!-- DASHBOARD TAB -->
@@ -334,7 +359,7 @@
                     </button>
                 </div>
                 <p style="margin-top: 20px; color: #888; font-size: 0.9em;">
-                    Don't have a key? <a href="#academy" onclick="openTab('academy')" style="color: #FFD700; text-decoration: underline;">Complete the free academy first</a> →  then claim your 14-day pilot seat.
+                    Don't have a key? <a href="#academy" onclick="openTab('academy')" style="color: #FFD700; text-decoration: underline;">Complete the free academy first</a> → then claim your 14-day pilot seat.
                 </p>
             </div>
             
@@ -534,66 +559,66 @@
         }
 
         function submitQuiz(moduleId) {
-    const questions = quizData[moduleId];
-    let score = 0;
-    
-    questions.forEach((q, qIndex) => {
-        const selected = selectedAnswers[moduleId]?.[qIndex];
-        const explanationEl = document.getElementById(`${moduleId}-q${qIndex}-explanation`);
-        
-        if (selected !== undefined) {
-            const optionEls = document.querySelectorAll(`[id^="${moduleId}-q${qIndex}-opt"]`);
-            optionEls.forEach((el, idx) => {
-                el.classList.remove('correct', 'incorrect');
-                if (idx === q.correct) {
-                    el.classList.add('correct');
-                } else if (idx === selected && selected !== q.correct) {
-                    el.classList.add('incorrect');
+            const questions = quizData[moduleId];
+            let score = 0;
+            
+            questions.forEach((q, qIndex) => {
+                const selected = selectedAnswers[moduleId]?.[qIndex];
+                const explanationEl = document.getElementById(`${moduleId}-q${qIndex}-explanation`);
+                
+                if (selected !== undefined) {
+                    const optionEls = document.querySelectorAll(`[id^="${moduleId}-q${qIndex}-opt"]`);
+                    optionEls.forEach((el, idx) => {
+                        el.classList.remove('correct', 'incorrect');
+                        if (idx === q.correct) {
+                            el.classList.add('correct');
+                        } else if (idx === selected && selected !== q.correct) {
+                            el.classList.add('incorrect');
+                        }
+                    });
+                    
+                    if (selected === q.correct) score++;
+                    explanationEl.style.display = 'block';
                 }
             });
             
-            if (selected === q.correct) score++;
-            explanationEl.style.display = 'block';
-        }
-    });
-    
-    const resultEl = document.getElementById(`${moduleId}-result`);
-    const passed = score >= 2;
-    
-    resultEl.style.display = 'block';
-    resultEl.style.background = passed ? '#1a3a1a' : '#3a1a1a';
-    resultEl.style.color = passed ? '#4CAF50' : '#f44336';
-    resultEl.innerHTML = `
-        <strong>${passed ? '✓ PASSED' : '✗ NOT PASSED'}</strong> — Score: ${score}/3<br>
-        ${passed ? 'Module unlocked! Proceed to next arrow.' : 'Review the explanations above and retry. Mastery requires patience.'}
-    `;
-    
-    if (passed && !userProgress.completedModules.includes(moduleId)) {
-        userProgress.completedModules.push(moduleId);
-        userProgress.quizScores[moduleId] = score;
-        localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
-        
-        setTimeout(() => {
-            renderModules();
-            updateProgressBar();
+            const resultEl = document.getElementById(`${moduleId}-result`);
+            const passed = score >= 2;
             
-            if (userProgress.completedModules.length === 4 && !userProgress.certified) {
-                userProgress.certified = true;
+            resultEl.style.display = 'block';
+            resultEl.style.background = passed ? '#1a3a1a' : '#3a1a1a';
+            resultEl.style.color = passed ? '#4CAF50' : '#f44336';
+            resultEl.innerHTML = `
+                <strong>${passed ? '✓ PASSED' : '✗ NOT PASSED'}</strong> — Score: ${score}/3<br>
+                ${passed ? 'Module unlocked! Proceed to next arrow.' : 'Review the explanations above and retry. Mastery requires patience.'}
+            `;
+            
+            if (passed && !userProgress.completedModules.includes(moduleId)) {
+                userProgress.completedModules.push(moduleId);
+                userProgress.quizScores[moduleId] = score;
                 localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
-                showCertification();
+                
+                setTimeout(() => {
+                    renderModules();
+                    updateProgressBar();
+                    
+                    if (userProgress.completedModules.length === 4 && !userProgress.certified) {
+                        userProgress.certified = true;
+                        localStorage.setItem('jsie_academy_progress', JSON.stringify(userProgress));
+                        showCertification();
+                    }
+                }, 1500);
             }
-        }, 1500);
-    }
-    
-    // RETRY BUTTON LOGIC - ONLY SHOWS IF FAILED
-    if (!passed) {
-        const retryBtn = document.createElement('button');
-        retryBtn.textContent = '↻ Retry Quiz';
-        retryBtn.style.cssText = 'margin-top: 15px; background: #2196F3; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold;';
-        retryBtn.onclick = () => resetQuiz(moduleId);
-        resultEl.appendChild(retryBtn);
+            
+            // RETRY BUTTON LOGIC - ONLY SHOWS IF FAILED
+            if (!passed) {
+                const retryBtn = document.createElement('button');
+                retryBtn.textContent = '↻ Retry Quiz';
+                retryBtn.style.cssText = 'margin-top: 15px; background: #2196F3; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold;';
+                retryBtn.onclick = () => resetQuiz(moduleId);
+                resultEl.appendChild(retryBtn);
+            }
         }
-    }
         
         function updateProgressBar() {
             const progress = (userProgress.completedModules.length / 4) * 100;
@@ -607,6 +632,9 @@
             document.getElementById('cert-id').textContent = certId;
             badge.classList.add('show');
             localStorage.setItem('jsie_cert_id', certId);
+            
+            // Show academy upsell CTA after certification
+            document.getElementById('academy-upsell').style.display = 'block';
         }
 
         function downloadCertificate() {
@@ -629,7 +657,7 @@
             }
         }
 
-        // Pilot Key Validation (Placeholder)
+        // Pilot Key Validation with Payhip CTA on failure
         function validatePilotKey() {
             const key = document.getElementById('pilot-key-input').value.trim();
             if (!key) {
@@ -637,14 +665,30 @@
                 return;
             }
             
-            // In production, this would validate against your keys.sh system
-            // For now, simulate validation
             if (key.startsWith('LJ-') && key.length > 8) {
                 document.querySelector('.dashboard-placeholder').style.display = 'none';
                 document.getElementById('dashboard-content').style.display = 'block';
                 localStorage.setItem('jsie_pilot_key', key);
             } else {
                 alert('Invalid key format. Keys look like: LJ-NAME-X01');
+                
+                // Show Payhip CTA below key input on validation failure
+                const placeholder = document.querySelector('.dashboard-placeholder');
+                const existingCta = document.querySelector('.dashboard-cta');
+                if (!existingCta) {
+                    const ctaDiv = document.createElement('div');
+                    ctaDiv.className = 'dashboard-cta';
+                    ctaDiv.style.cssText = 'margin-top: 20px; padding: 20px; background: #1a1a2a; border-radius: 8px; border: 1px solid #2196F3; text-align: center;';
+                    ctaDiv.innerHTML = `
+                        <h4 style="color: #2196F3; margin-bottom: 10px;">Ready for Real Structural Edge?</h4>
+                        <p style="margin-bottom: 15px; color: #e0e0e0; font-size: 0.95em;">Get your personal pilot key in under 2 minutes. Founder pricing ends Dec 13.</p>
+                        <a href="https://payhip.com/b/puVSQ" target="_blank" style="display: inline-block; background: #2196F3; color: white; padding: 12px 28px; border-radius: 5px; font-weight: bold; text-decoration: none;">
+                            Get Access Now — $197
+                        </a>
+                        <p style="margin-top: 10px; font-size: 0.85em; color: #888;">Use code <strong>FOUNDING5</strong> at checkout</p>
+                    `;
+                    placeholder.appendChild(ctaDiv);
+                }
             }
         }
 
@@ -653,186 +697,183 @@
             const savedKey = localStorage.getItem('jsie_pilot_key');
             if (savedKey) {
                 document.getElementById('pilot-key-input').value = savedKey;
-                // Optional: auto-validate on load
             }
         });
 
         function resetQuiz(moduleId) {
-    delete selectedAnswers[moduleId];
-    
-    document.querySelectorAll(`[id^="${moduleId}-q"]`).forEach(el => {
-        el.classList.remove('correct', 'incorrect');
-        el.style.borderColor = '#333';
-    });
-    
-    document.querySelectorAll(`[id$="-explanation"]`).forEach(el => {
-        if (el.id.startsWith(moduleId)) el.style.display = 'none';
-    });
-    
-    const resultEl = document.getElementById(`${moduleId}-result`);
-    resultEl.style.display = 'none';
-    resultEl.innerHTML = '';
-    
-    const submitBtn = document.getElementById(`${moduleId}-submit`);
-    if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-    }
-}
+            delete selectedAnswers[moduleId];
+            
+            document.querySelectorAll(`[id^="${moduleId}-q"]`).forEach(el => {
+                el.classList.remove('correct', 'incorrect');
+                el.style.borderColor = '#333';
+            });
+            
+            document.querySelectorAll(`[id$="-explanation"]`).forEach(el => {
+                if (el.id.startsWith(moduleId)) el.style.display = 'none';
+            });
+            
+            const resultEl = document.getElementById(`${moduleId}-result`);
+            resultEl.style.display = 'none';
+            resultEl.innerHTML = '';
+            
+            const submitBtn = document.getElementById(`${moduleId}-submit`);
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+            }
+        }
     </script>
+    
     <!-- FLOATING J BUTTON -->
-<div id="jasai-fab" onclick="toggleJasaiConsole()" style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #FFD700; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #000; cursor: pointer; box-shadow: 0 4px 12px rgba(255,215,0,0.4); z-index: 1000; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-    J
-</div>
-
-<!-- JASAI COMMAND CONSOLE -->
-<div id="jasai-console" style="display: none; position: fixed; bottom: 90px; right: 20px; width: 380px; max-height: 500px; background: #0a0a0a; border: 2px solid #FFD700; border-radius: 12px; z-index: 999; overflow: hidden; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-    <div style="background: #1a1a1a; padding: 15px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center;">
-        <strong style="color: #FFD700; font-size: 1.1em;">JASAI // LIMITLESS DESK</strong>
-        <span onclick="toggleJasaiConsole()" style="cursor: pointer; color: #888; font-size: 1.2em;">✕</span>
+    <div id="jasai-fab" onclick="toggleJasaiConsole()" style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #FFD700; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; color: #000; cursor: pointer; box-shadow: 0 4px 12px rgba(255,215,0,0.4); z-index: 1000; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+        J
     </div>
-    <div id="jasai-messages" style="flex: 1; overflow-y: auto; padding: 15px; max-height: 350px; background: #050505;">
-        <div style="background: #1a1a1a; padding: 12px; border-radius: 8px; margin-bottom: 10px; color: #e0e0e0; line-height: 1.5;">
-            I am Jasai. Ask me for a trend read, price, levels, or bias. (Data updates daily at 8 AM AST).
+
+    <!-- JASAI COMMAND CONSOLE -->
+    <div id="jasai-console" style="display: none; position: fixed; bottom: 90px; right: 20px; width: 380px; max-height: 500px; background: #0a0a0a; border: 2px solid #FFD700; border-radius: 12px; z-index: 999; overflow: hidden; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <div style="background: #1a1a1a; padding: 15px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center;">
+            <strong style="color: #FFD700; font-size: 1.1em;">JASAI // LIMITLESS DESK</strong>
+            <span onclick="toggleJasaiConsole()" style="cursor: pointer; color: #888; font-size: 1.2em;">✕</span>
+        </div>
+        <div id="jasai-messages" style="flex: 1; overflow-y: auto; padding: 15px; max-height: 350px; background: #050505;">
+            <div style="background: #1a1a1a; padding: 12px; border-radius: 8px; margin-bottom: 10px; color: #e0e0e0; line-height: 1.5;">
+                I am Jasai. Ask me for a trend read, price, levels, or bias. (Data updates daily at 8 AM AST).
+            </div>
+        </div>
+        <div style="padding: 15px; border-top: 1px solid #333; display: flex; gap: 10px; background: #0a0a0a;">
+            <input type="text" id="jasai-input" placeholder="Ask for a trend read..." style="flex: 1; padding: 12px; border-radius: 6px; border: 1px solid #333; background: #000; color: white; font-size: 0.95em;" onkeypress="if(event.key==='Enter') sendJasaiCommand()">
+            <button onclick="sendJasaiCommand()" style="background: #FFD700; color: #000; border: none; padding: 12px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.95em;">SEND</button>
         </div>
     </div>
-    <div style="padding: 15px; border-top: 1px solid #333; display: flex; gap: 10px; background: #0a0a0a;">
-        <input type="text" id="jasai-input" placeholder="Ask for a trend read..." style="flex: 1; padding: 12px; border-radius: 6px; border: 1px solid #333; background: #000; color: white; font-size: 0.95em;" onkeypress="if(event.key==='Enter') sendJasaiCommand()">
-        <button onclick="sendJasaiCommand()" style="background: #FFD700; color: #000; border: none; padding: 12px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.95em;">SEND</button>
-    </div>
-</div>
 
-<script>
-// JASAI COMMAND LOGIC - TAILORED TO YOUR DAILY-BRIEFING.JSON STRUCTURE
-async function sendJasaiCommand() {
-    const input = document.getElementById('jasai-input');
-    const command = input.value.trim().toLowerCase();
-    if (!command) return;
-    
-    addMessage(command, true);
-    input.value = '';
-    
-    try {
-        const response = await fetch('daily-briefing.json');
-        const data = await response.json();
-        const gold = data.gold;
+    <script>
+    // JASAI COMMAND LOGIC - TAILORED TO YOUR DAILY-BRIEFING.JSON STRUCTURE
+    async function sendJasaiCommand() {
+        const input = document.getElementById('jasai-input');
+        const command = input.value.trim().toLowerCase();
+        if (!command) return;
         
-        let reply = '';
-        let speakText = '';
+        addMessage(command, true);
+        input.value = '';
         
-        switch(command) {
-            case 'price':
-                reply = `Current Gold Price: $${gold.currentPrice.toFixed(2)} (${gold.priceChangePercent > 0 ? '+' : ''}${gold.priceChangePercent.toFixed(2)}%)`;
-                speakText = reply;
-                break;
-                
-            case 'trend':
-            case 'bias':
-                reply = `Daily tape: Price $${gold.currentPrice.toFixed(2)}. Macro bias ${gold.bias}. Tactical bias ${gold.tacticalBias}. Support at $${gold.support.toFixed(2)}, Resistance at $${gold.resistance.toFixed(2)}. ${gold.analysis.split('.')[0]}.`;
-                speakText = `Macro bias ${gold.bias}. Tactical bias ${gold.tacticalBias}. Support at ${gold.support.toFixed(2)}, Resistance at ${gold.resistance.toFixed(2)}.`;
-                break;
-                
-            case 'levels':
-                reply = `Key levels: Support $${gold.support.toFixed(2)} | Resistance $${gold.resistance.toFixed(2)} | 61.8% Fib $${gold.fib618.toFixed(2)} | EMA20 $${gold.ema20.toFixed(2)} | EMA50 $${gold.ema50.toFixed(2)}`;
-                speakText = `Support ${gold.support.toFixed(2)}. Resistance ${gold.resistance.toFixed(2)}. Golden Zone Fib at ${gold.fib618.toFixed(2)}.`;
-                break;
-                
-            case 'fib':
-                reply = `Golden Zone: 61.8% Fib at $${gold.fib618.toFixed(2)}. Current price $${gold.currentPrice.toFixed(2)} is ${gold.currentPrice > gold.fib618 ? 'above' : 'below'} this key institutional level.`;
-                speakText = reply;
-                break;
-                
-            case 'discord':
-                reply = `Step into the live War Room here: https://discord.gg/BE7pTpbubk`;
-                speakText = `Join the Discord War Room for live structural discussion.`;
-                break;
-                
-            case 'checklist':
-                reply = `The 4 Arrows framework lives in the Academy tab. Plan the trade, trade the plan.`;
-                speakText = `Visit the Academy tab to master the Four Arrows of Structural Wisdom.`;
-                break;
-                
-            case 'analysis':
-                reply = gold.analysis;
-                speakText = gold.analysis.substring(0, 150) + '...';
-                break;
-                
-            case 'what can you do?':
-                reply = `Commands: price, trend, bias, levels, fib, analysis, discord, checklist. Type any command and tap SPEAK to hear it.`;
-                speakText = reply;
-                break;
-                
-            default:
-                reply = `Command not recognized. Try: price, trend, bias, levels, fib, analysis, discord, checklist, or "what can you do?"`;
-                speakText = reply;
+        try {
+            const response = await fetch('daily-briefing.json');
+            const data = await response.json();
+            const gold = data.gold;
+            
+            let reply = '';
+            let speakText = '';
+            
+            switch(command) {
+                case 'price':
+                    reply = `Current Gold Price: $${gold.currentPrice.toFixed(2)} (${gold.priceChangePercent > 0 ? '+' : ''}${gold.priceChangePercent.toFixed(2)}%)`;
+                    speakText = reply;
+                    break;
+                    
+                case 'trend':
+                case 'bias':
+                    reply = `Daily tape: Price $${gold.currentPrice.toFixed(2)}. Macro bias ${gold.bias}. Tactical bias ${gold.tacticalBias}. Support at $${gold.support.toFixed(2)}, Resistance at $${gold.resistance.toFixed(2)}. ${gold.analysis.split('.')[0]}.`;
+                    speakText = `Macro bias ${gold.bias}. Tactical bias ${gold.tacticalBias}. Support at ${gold.support.toFixed(2)}, Resistance at ${gold.resistance.toFixed(2)}.`;
+                    break;
+                    
+                case 'levels':
+                    reply = `Key levels: Support $${gold.support.toFixed(2)} | Resistance $${gold.resistance.toFixed(2)} | 61.8% Fib $${gold.fib618.toFixed(2)} | EMA20 $${gold.ema20.toFixed(2)} | EMA50 $${gold.ema50.toFixed(2)}`;
+                    speakText = `Support ${gold.support.toFixed(2)}. Resistance ${gold.resistance.toFixed(2)}. Golden Zone Fib at ${gold.fib618.toFixed(2)}.`;
+                    break;
+                    
+                case 'fib':
+                    reply = `Golden Zone: 61.8% Fib at $${gold.fib618.toFixed(2)}. Current price $${gold.currentPrice.toFixed(2)} is ${gold.currentPrice > gold.fib618 ? 'above' : 'below'} this key institutional level.`;
+                    speakText = reply;
+                    break;
+                    
+                case 'discord':
+                    reply = `Step into the live War Room here: https://discord.gg/BE7pTpbubk`;
+                    speakText = `Join the Discord War Room for live structural discussion.`;
+                    break;
+                    
+                case 'checklist':
+                    reply = `The 4 Arrows framework lives in the Academy tab. Plan the trade, trade the plan.`;
+                    speakText = `Visit the Academy tab to master the Four Arrows of Structural Wisdom.`;
+                    break;
+                    
+                case 'analysis':
+                    reply = gold.analysis;
+                    speakText = gold.analysis.substring(0, 150) + '...';
+                    break;
+                    
+                case 'what can you do?':
+                    reply = `Commands: price, trend, bias, levels, fib, analysis, discord, checklist. Type any command and tap SPEAK to hear it.`;
+                    speakText = reply;
+                    break;
+                    
+                default:
+                    reply = `Command not recognized. Try: price, trend, bias, levels, fib, analysis, discord, checklist, or "what can you do?"`;
+                    speakText = reply;
+            }
+            
+            addMessage(reply, false, speakText);
+        } catch (err) {
+            console.error('Jasai command error:', err);
+            addMessage(`Error fetching live data. Please try again in a moment.`, false);
+        }
+    }
+
+    function addMessage(text, isUser, speakText = null) {
+        const container = document.getElementById('jasai-messages');
+        const msgDiv = document.createElement('div');
+        msgDiv.style.cssText = `background: ${isUser ? '#FFD700' : '#1a1a1a'}; color: ${isUser ? '#000' : '#e0e0e0'}; padding: 12px; border-radius: 8px; margin-bottom: 10px; text-align: ${isUser ? 'right' : 'left'}; line-height: 1.5; word-wrap: break-word;`;
+        
+        let content = text;
+        if (speakText && !isUser) {
+            content += `<br><button onclick="speakText('${speakText.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')" style="margin-top: 8px; background: #333; color: #FFD700; border: 1px solid #FFD700; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 0.85em; font-weight: bold;">🔊 SPEAK</button>`;
         }
         
-        addMessage(reply, false, speakText);
-    } catch (err) {
-        console.error('Jasai command error:', err);
-        addMessage(`Error fetching live data. Please try again in a moment.`, false);
+        msgDiv.innerHTML = content;
+        container.appendChild(msgDiv);
+        container.scrollTop = container.scrollHeight;
     }
-}
 
-function addMessage(text, isUser, speakText = null) {
-    const container = document.getElementById('jasai-messages');
-    const msgDiv = document.createElement('div');
-    msgDiv.style.cssText = `background: ${isUser ? '#FFD700' : '#1a1a1a'}; color: ${isUser ? '#000' : '#e0e0e0'}; padding: 12px; border-radius: 8px; margin-bottom: 10px; text-align: ${isUser ? 'right' : 'left'}; line-height: 1.5; word-wrap: break-word;`;
-    
-    let content = text;
-    if (speakText && !isUser) {
-        content += `<br><button onclick="speakText('${speakText.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')" style="margin-top: 8px; background: #333; color: #FFD700; border: 1px solid #FFD700; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 0.85em; font-weight: bold;">🔊 SPEAK</button>`;
-    }
-    
-    msgDiv.innerHTML = content;
-    container.appendChild(msgDiv);
-    container.scrollTop = container.scrollHeight;
-}
-
-function toggleJasaiConsole() {
-    const consoleEl = document.getElementById('jasai-console');
-    consoleEl.style.display = consoleEl.style.display === 'flex' ? 'none' : 'flex';
-    if (consoleEl.style.display === 'flex') {
-        document.getElementById('jasai-input').focus();
-    }
-}
-
-function speakText(text) {
-    // Week 2: Wire to ElevenLabs API for Jasai's voice
-    // For now, use browser's built-in speech synthesis as placeholder
-    if ('speechSynthesis' in window) {
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.rate = 0.9;
-        utterance.pitch = 0.8; // Deeper institutional tone
-        utterance.volume = 1;
-        window.speechSynthesis.speak(utterance);
-    } else {
-        alert('Voice playback requires a modern browser. Text response shown above.');
-    }
-}
-
-// Auto-open console on first visit (like your video showed)
-window.addEventListener('load', () => {
-    if (!localStorage.getItem('jsie_jasai_intro_shown')) {
-        setTimeout(() => {
-            document.getElementById('jasai-console').style.display = 'flex';
-            localStorage.setItem('jsie_jasai_intro_shown', 'true');
+    function toggleJasaiConsole() {
+        const consoleEl = document.getElementById('jasai-console');
+        consoleEl.style.display = consoleEl.style.display === 'flex' ? 'none' : 'flex';
+        if (consoleEl.style.display === 'flex') {
             document.getElementById('jasai-input').focus();
-        }, 2500);
+        }
     }
-});
 
-// Close console when clicking outside
-document.addEventListener('click', (e) => {
-    const consoleEl = document.getElementById('jasai-console');
-    const fab = document.getElementById('jasai-fab');
-    if (consoleEl.style.display === 'flex' && 
-        !consoleEl.contains(e.target) && 
-        !fab.contains(e.target)) {
-        consoleEl.style.display = 'none';
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.9;
+            utterance.pitch = 0.8;
+            utterance.volume = 1;
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert('Voice playback requires a modern browser. Text response shown above.');
+        }
     }
-});
-</script>
-    
+
+    // Auto-open console on first visit
+    window.addEventListener('load', () => {
+        if (!localStorage.getItem('jsie_jasai_intro_shown')) {
+            setTimeout(() => {
+                document.getElementById('jasai-console').style.display = 'flex';
+                localStorage.setItem('jsie_jasai_intro_shown', 'true');
+                document.getElementById('jasai-input').focus();
+            }, 2500);
+        }
+    });
+
+    // Close console when clicking outside
+    document.addEventListener('click', (e) => {
+        const consoleEl = document.getElementById('jasai-console');
+        const fab = document.getElementById('jasai-fab');
+        if (consoleEl.style.display === 'flex' && 
+            !consoleEl.contains(e.target) && 
+            !fab.contains(e.target)) {
+            consoleEl.style.display = 'none';
+        }
+    });
+    </script>
 </body>
 </html>
