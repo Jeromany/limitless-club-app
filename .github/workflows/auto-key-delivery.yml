@@ -1,0 +1,85 @@
+name: Auto Key Delivery
+on:
+  repository_dispatch:
+    types: [payhip-order-paid]
+
+jobs:
+  generate-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+      
+      - name: Extract buyer info
+        id: buyer
+        run: |
+          EMAIL=$(echo '${{ github.event.client_payload.customer.email }}' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/_/g' | cut -c1-12)
+          echo "EMAIL=$EMAIL" >> $GITHUB_OUTPUT
+          echo "FULL_EMAIL=${{ github.event.client_payload.customer.email }}" >> $GITHUB_OUTPUT
+      
+      - name: Generate pilot key
+        run: |
+          KEY="LJ-${{ steps.buyer.outputs.EMAIL }}-B$(date +%y%m%d)"
+          echo "KEY=$KEY" >> $GITHUB_ENV
+      
+      - name: Update access registry
+        run: |
+          cat > update_access.js << 'EOF'
+          const fs = require('fs');
+          const access = JSON.parse(fs.readFileSync('access.json', 'utf8'));
+          const email = process.env.BUYER_EMAIL;
+          const key = process.env.PILOT_KEY;
+          
+          access[email] = {
+            key: key,
+            status: "active",
+            tier: "beta",
+            created: new Date().toISOString()
+          };
+          
+          fs.writeFileSync('access.json', JSON.stringify(access, null, 2));
+          EOF
+          
+          BUYER_EMAIL="${{ steps.buyer.outputs.EMAIL }}" PILOT_KEY="$KEY" node update_access.js
+      
+      - name: Commit updated access.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add access.json
+          git commit -m "Auto-key: ${{ steps.buyer.outputs.EMAIL }} [Order]"
+          git push
+      
+      - name: Send welcome email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.GMAIL_USERNAME }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          subject: "🏛️ Your JSIE Pilot Key Is Ready — Welcome to the Desk"
+          body: |
+            Welcome to the desk, trader.
+            
+            Your personal pilot key: ${{ env.KEY }}
+            
+            How to activate:
+            1. Go to https://jeromany.github.io/limitless-club-app/
+            2. Click "Dashboard" tab
+            3. Paste your key above
+            4. Start receiving institutional structural briefings
+            
+            What happens next:
+            • Daily voice briefings at 5:30 AM AST
+            • Live chart analysis with 4 Arrows framework
+            • Direct access to War Room Discord
+            • Full transparency via public performance log
+            
+            Questions? Reply to this email — Jeremy reads every one personally.
+            
+            Grace. Calmness. Clarity. Execution.
+            — The Jasai Desk
+            
+            P.S. Founder pricing ends Dec 13. You locked in $197 with FOUNDING5. Smart move.
+          to: ${{ steps.buyer.outputs.FULL_EMAIL }}
+          from: Limitless Journeys <limitlessjourneys76@gmail.com>
