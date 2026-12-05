@@ -5,23 +5,23 @@
   "levels": "Pre-Asia High: $3,658 | Golden Zone Retest: $3,704 | Pre-Asia Low: $3,587 | Nov PDL: $3,425",
   "action": "NFP News",
   "outcome": "MISS",
-  "notes": "Chain Not Complete . Price is broke and closed above invalidation $3,760, signalling Bullish continuation",
+  "notes": "Chain Not Complete. Price is broke and closed above invalidation $3,760, signalling Bullish continuation",
   },
   {
   "date": "Dec 3 2026",
   "bias": "MACRO BEARISH - TACTICAL CAUTIOUS",
   "levels": "Resistance: $4,100 | Support: $3,480",
-  "action": "Consolidation, then bearish continuation",
+  "action": "Consolidation | bearish continuation",
   "outcome": "PARTIAL",
-  "notes": "Chain Not Complete . Two ARROWS left to complete the structural chain",
+  "notes": "Chain Not Complete. Two ARROWS left to complete the structural chain",
   },
   {
   "date": "Dec 2, 2026",
   "bias": "TACTICAL BEARISH - CHAIN FORMING",
   "levels": "Pre-Asia High: $3,658 | Golden Zone Retest: $3,704 | Pre-Asia Low: $3,587 | Nov PDL: $3,425",
-  "action": "2 Arrows fired (Sweep + EMA Rejection). 2 Arrows pending confirmation (Golden Zone hold + RSI divergence completion). Price testing Pre-Asia low support.",
+  "action": "2 Arrows fired (Sweep + EMA Rejection). 2 Arrows pending confirmation (Golden Zone hold + RSI divergence completion). Price testing Pre-Asia low support",
   "outcome": "PARTIAL",
-  "notes": "Chain 50% complete. Awaiting break+close below $3,587 to confirm full bearish continuation toward Moody's $3,200 Basement. Short-term invalidation above $3,760.",
+  "notes": "Chain 50% complete. Awaiting break+close below $3,587 to confirm full bearish continuation toward Moody's $3,200 Basement. Short-term invalidation above $3,760",
   "chart_proof": "XAUUSD_4Arrows_Dec2_2026.png"
   },
   {
