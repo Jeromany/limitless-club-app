@@ -4,5 +4,11 @@
     "status": "active",
     "tier": "lifetime",
     "created": "2026-12-01T00:00:00Z"
+  },
+  "limitlessjou": {
+    "key": "LJ-limitlessjou-B261208",
+    "status": "active",
+    "tier": "beta",
+    "created": "2026-12-08T18:07:17.185Z"
   }
 }
