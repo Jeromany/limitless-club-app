@@ -3,6 +3,9 @@ on:
   repository_dispatch:
     types: [payhip-order-paid]
 
+permissions:
+  contents: write
+  
 jobs:
   generate-key:
     runs-on: ubuntu-latest
