@@ -375,11 +375,25 @@
                     </div>
                     
                     <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
-                        <h3 style="color: #FFD700; margin-bottom: 15px;">Live Structural Chart</h3>
-                        <div id="chart-container" style="height: 300px; background: #0a0a0a; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #888;">
-                            Chart viewer loading...
-                        </div>
-                    </div>
+    <h3 style="color: #FFD700; margin-bottom: 15px;">📊 Structural Analysis</h3>
+    
+    <div style="margin-bottom: 20px;">
+        <h4 style="color: #e0e0e0; margin-bottom: 10px; font-size: 0.95em;">Morning Brief (Auto-updated 8 AM AST)</h4>
+        <img src="chart.png" alt="Morning Structural Chart" 
+             style="width: 100%; border-radius: 5px; border: 1px solid #333; cursor: pointer;"
+             onclick="window.open(this.src, '_blank')">
+    </div>
+    
+    <div>
+        <h4 style="color: #e0e0e0; margin-bottom: 10px; font-size: 0.95em;">Latest Analysis (Manual updates)</h4>
+        <img src="briefings/latest.png" alt="Latest Chart Analysis" 
+             style="width: 100%; border-radius: 5px; border: 1px solid #333; cursor: pointer;"
+             onclick="window.open(this.src, '_blank')"
+             onerror="this.parentElement.innerHTML='<p style=\'color: #888; text-align: center; padding: 40px;\'>No additional analysis posted yet today.</p>'">
+    </div>
+    
+    <p style="margin-top: 15px; color: #888; font-size: 0.85em;">Click any chart to view full size. Updated throughout the day.</p>
+</div>
                     
                     <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
                         <h3 style="color: #FFD700; margin-bottom: 15px;">Your Progress</h3>
