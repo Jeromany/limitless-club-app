@@ -366,13 +366,76 @@
             <div id="dashboard-content" style="display: none; margin-top: 30px;">
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
                     <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
-                        <h3 style="color: #FFD700; margin-bottom: 15px;">Today's Voice Briefing</h3>
-                        <audio controls style="width: 100%;">
-                            <source src="assets/audio/daily_briefing.mp3" type="audio/mpeg">
-                            Your browser does not support audio.
-                        </audio>
-                        <p style="margin-top: 15px; color: #888; font-size: 0.9em;">Generated at 5:30 AM AST daily</p>
-                    </div>
+    <h3 style="color: #FFD700; margin-bottom: 15px;">🎙️ Jasai Voice Hub</h3>
+    
+    <!-- Tab Navigation -->
+    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <button onclick="switchVoiceTab('today')" id="voice-tab-today" 
+                style="flex: 1; padding: 10px; background: #FFD700; color: #000; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+            Today's Briefing
+        </button>
+        <button onclick="switchVoiceTab('library')" id="voice-tab-library"
+                style="flex: 1; padding: 10px; background: #333; color: #e0e0e0; border: 1px solid #555; border-radius: 5px; cursor: pointer;">
+            Jasai Library
+        </button>
+    </div>
+    
+    <!-- Today's Briefing Tab -->
+    <div id="voice-today" style="display: block;">
+        <div style="background: #0a0a0a; padding: 30px; border-radius: 5px; text-align: center; border: 1px dashed #333;">
+            <p style="color: #888; margin-bottom: 15px;">🌅 Morning briefing generates at 5:30 AM AST</p>
+            <p style="color: #666; font-size: 0.9em;">Check back tomorrow for today's structural read</p>
+        </div>
+    </div>
+    
+    <!-- Jasai Library Tab -->
+    <div id="voice-library" style="display: none;">
+        <div style="display: grid; gap: 15px;">
+            <div style="background: #0a0a0a; padding: 15px; border-radius: 5px; border-left: 3px solid #FFD700;">
+                <h4 style="color: #FFD700; margin-bottom: 10px; font-size: 0.95em;">🎯 Jasai Intro</h4>
+                <audio controls style="width: 100%;">
+                    <source src="briefings/jasai_reel_intro.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <div style="background: #0a0a0a; padding: 15px; border-radius: 5px; border-left: 3px solid #4CAF50;">
+                <h4 style="color: #4CAF50; margin-bottom: 10px; font-size: 0.95em;">📊 4 Arrows Giveaway</h4>
+                <audio controls style="width: 100%;">
+                    <source src="briefings/Jasai_4Arrows_Giveaway.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <div style="background: #0a0a0a; padding: 15px; border-radius: 5px; border-left: 3px solid #2196F3;">
+                <h4 style="color: #2196F3; margin-bottom: 10px; font-size: 0.95em;">💡 4 Arrows Explained</h4>
+                <audio controls style="width: 100%;">
+                    <source src="briefings/Jasai_4Arrows_Jessie.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <div style="background: #0a0a0a; padding: 15px; border-radius: 5px; border-left: 3px solid #FF9800;">
+                <h4 style="color: #FF9800; margin-bottom: 10px; font-size: 0.95em;">💵 DXY Analysis</h4>
+                <audio controls style="width: 100%;">
+                    <source src="briefings/dxy_reel_vo.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <div style="background: #0a0a0a; padding: 15px; border-radius: 5px; border-left: 3px solid #E91E63;">
+                <h4 style="color: #E91E63; margin-bottom: 10px; font-size: 0.95em;">🥇 Gold Roadmap</h4>
+                <audio controls style="width: 100%;">
+                    <source src="briefings/gold_reel_vo.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <div style="background: #0a0a0a; padding: 15px; border-radius: 5px; border-left: 3px solid #9C27B0;">
+                <h4 style="color: #9C27B0; margin-bottom: 10px; font-size: 0.95em;">🗺️ Trading Roadmap</h4>
+                <audio controls style="width: 100%;">
+                    <source src="briefings/roadmap_vo.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+        <p style="margin-top: 15px; color: #888; font-size: 0.85em;">More clips added weekly. Recordings from live Discord sessions.</p>
+    </div>
+</div>
                     
                     <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
     <h3 style="color: #FFD700; margin-bottom: 15px;">📊 Structural Analysis</h3>
@@ -888,6 +951,17 @@
             consoleEl.style.display = 'none';
         }
     });
+
+    // Voice Tab Switching
+    function switchVoiceTab(tab) {
+        document.getElementById('voice-today').style.display = tab === 'today' ? 'block' : 'none';
+        document.getElementById('voice-library').style.display = tab === 'library' ? 'block' : 'none';
+        
+        document.getElementById('voice-tab-today').style.background = tab === 'today' ? '#FFD700' : '#333';
+        document.getElementById('voice-tab-today').style.color = tab === 'today' ? '#000' : '#e0e0e0';
+        document.getElementById('voice-tab-library').style.background = tab === 'library' ? '#FFD700' : '#333';
+        document.getElementById('voice-tab-library').style.color = tab === 'library' ? '#000' : '#e0e0e0';
+    }
     </script>
 </body>
 </html>
