@@ -459,11 +459,62 @@
 </div>
                     
                     <div style="background: #1a1a1a; padding: 25px; border-radius: 8px;">
-                        <h3 style="color: #FFD700; margin-bottom: 15px;">Your Progress</h3>
-                        <div id="user-progress" style="margin-top: 15px;">
-                            <!-- Populated by JS -->
-                        </div>
-                    </div>
+    <h3 style="color: #FFD700; margin-bottom: 15px;">📈 Your Progress</h3>
+    
+    <!-- Tab Navigation -->
+    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <button onclick="switchProgressTab('learning')" id="progress-tab-learning" 
+                style="flex: 1; padding: 10px; background: #FFD700; color: #000; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+            My Learning
+        </button>
+        <button onclick="switchProgressTab('trading')" id="progress-tab-trading"
+                style="flex: 1; padding: 10px; background: #333; color: #e0e0e0; border: 1px solid #555; border-radius: 5px; cursor: pointer;">
+            My Trading
+        </button>
+    </div>
+    
+    <!-- My Learning Tab -->
+    <div id="progress-learning" style="display: block;">
+        <div style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: #e0e0e0; font-size: 0.9em;">Academy Completion</span>
+                <span id="learning-percent" style="color: #FFD700; font-weight: bold;">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="learning-progress-bar"></div>
+            </div>
+        </div>
+        
+        <div style="background: #0a0a0a; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+            <h4 style="color: #4CAF50; margin-bottom: 10px; font-size: 0.95em;">✅ Modules Completed</h4>
+            <div id="completed-modules-list" style="color: #888; font-size: 0.9em;">
+                No modules completed yet. Start with Arrow 1 in the Academy tab.
+            </div>
+        </div>
+        
+        <div style="background: #0a0a0a; padding: 15px; border-radius: 5px;">
+            <h4 style="color: #2196F3; margin-bottom: 10px; font-size: 0.95em;">🏆 Certification Status</h4>
+            <div id="cert-status" style="color: #888; font-size: 0.9em;">
+                Complete all 4 modules to earn your Sagittarius Chain Certificate.
+            </div>
+        </div>
+    </div>
+    
+    <!-- My Trading Tab -->
+    <div id="progress-trading" style="display: none;">
+        <div style="background: #0a0a0a; padding: 40px 20px; border-radius: 5px; text-align: center; border: 1px dashed #333;">
+            <h4 style="color: #FF9800; margin-bottom: 15px;">🚀 Coming January 2026</h4>
+            <p style="color: #888; margin-bottom: 20px; font-size: 0.9em;">
+                Performance tracking launches soon. Complete all academy modules to unlock early access.
+            </p>
+            <div style="background: #1a1a1a; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                <p style="color: #666; font-size: 0.85em; margin: 0;">
+                    Track your trades • Measure win rate • Compare against structural levels • Export performance reports
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
                 </div>
             </div>
         </div>
@@ -698,10 +749,11 @@
         }
         
         function updateProgressBar() {
-            const progress = (userProgress.completedModules.length / 4) * 100;
-            document.getElementById('academy-progress').style.width = `${progress}%`;
-            document.getElementById('progress-text').textContent = `${Math.round(progress)}% Complete`;
-        }
+    const progress = (userProgress.completedModules.length / 4) * 100;
+    document.getElementById('academy-progress').style.width = `${progress}%`;
+    document.getElementById('progress-text').textContent = `${Math.round(progress)}% Complete`;
+    updateLearningProgress(); // Add this line
+}
 
         function showCertification() {
             const badge = document.getElementById('certification-badge');
@@ -962,6 +1014,55 @@
         document.getElementById('voice-tab-library').style.background = tab === 'library' ? '#FFD700' : '#333';
         document.getElementById('voice-tab-library').style.color = tab === 'library' ? '#000' : '#e0e0e0';
     }
+
+       // Progress Tab Switching
+function switchProgressTab(tab) {
+    document.getElementById('progress-learning').style.display = tab === 'learning' ? 'block' : 'none';
+    document.getElementById('progress-trading').style.display = tab === 'trading' ? 'block' : 'none';
+    
+    document.getElementById('progress-tab-learning').style.background = tab === 'learning' ? '#FFD700' : '#333';
+    document.getElementById('progress-tab-learning').style.color = tab === 'learning' ? '#000' : '#e0e0e0';
+    document.getElementById('progress-tab-trading').style.background = tab === 'trading' ? '#FFD700' : '#333';
+    document.getElementById('progress-tab-trading').style.color = tab === 'trading' ? '#000' : '#e0e0e0';
+}
+
+// Update Learning Progress from Academy
+function updateLearningProgress() {
+    const progress = JSON.parse(localStorage.getItem('jsie_academy_progress')) || { completedModules: [], certified: false };
+    const percent = Math.round((progress.completedModules.length / 4) * 100);
+    
+    document.getElementById('learning-percent').textContent = `${percent}%`;
+    document.getElementById('learning-progress-bar').style.width = `${percent}%`;
+    
+    // Update completed modules list
+    const moduleNames = {
+        'module1': 'Arrow 1: Asian Liquidity Sweep',
+        'module2': 'Arrow 2: Macro Bias Alignment',
+        'module3': 'Arrow 3: Golden Zone Patience',
+        'module4': 'Arrow 4: Execution Triggers'
+    };
+    
+    const completedList = document.getElementById('completed-modules-list');
+    if (progress.completedModules.length === 0) {
+        completedList.innerHTML = 'No modules completed yet. Start with Arrow 1 in the Academy tab.';
+    } else {
+        completedList.innerHTML = progress.completedModules.map(id => 
+            `<div style="margin-bottom: 8px; padding-left: 10px; border-left: 2px solid #4CAF50;">✓ ${moduleNames[id]}</div>`
+        ).join('');
+    }
+    
+    // Update certification status
+    const certStatus = document.getElementById('cert-status');
+    if (progress.certified) {
+        const certId = localStorage.getItem('jsie_cert_id') || 'N/A';
+        certStatus.innerHTML = `<span style="color: #4CAF50; font-weight: bold;">🎓 CERTIFIED</span><br>Certificate ID: JSIE-${certId}`;
+    } else {
+        certStatus.innerHTML = `Complete all 4 modules to earn your Sagittarius Chain Certificate. (${progress.completedModules.length}/4 done)`;
+    }
+}
+
+// Call on page load and after academy updates
+window.addEventListener('load', updateLearningProgress); 
     </script>
 </body>
 </html>
