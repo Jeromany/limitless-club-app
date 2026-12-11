@@ -23,8 +23,8 @@ jobs:
           echo "EMAIL=$EMAIL" >> $GITHUB_OUTPUT
           echo "FULL_EMAIL=${{ github.event.client_payload.customer.email }}" >> $GITHUB_OUTPUT
       
-            - name: Generate pilot key
-          run: |
+      - name: Generate pilot key
+        run: |
           KEY="LJ-$(openssl rand -hex 4 | tr '[:lower:]' '[:upper:]')"
           echo "KEY=$KEY" >> $GITHUB_ENV
       
