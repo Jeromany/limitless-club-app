@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-12T04:46:48.788993+00:00",
+  "timestamp": "2026-12-12T08:34:05.749324+00:00",
   "source": "TwelveData spot",
   "gold": {
-    "currentPrice": 3729.06,
+    "currentPrice": 3729.07,
     "priceChangePercent": 0.22,
     "support": 3426.48,
     "resistance": 3923.92,
