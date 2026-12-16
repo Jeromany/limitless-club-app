@@ -1,5 +1,69 @@
 [
   {
+  "date": "Dec 16, 2026",
+  "bias": "MACRO BEARISH - TACTICAL NEUTRAL",
+  "levels": "Resistance: $3,750 | Support: $3,650",
+  "action": "Price is below the EMA stack",
+  "outcome": "PARTIAL",
+  "notes": "Head and Shoulders complete",
+  },
+  {
+  "date": "Dec 15, 2026",
+  "bias": "MACRO BEARISH - TACTICAL BEARISH",
+  "levels": "Resistance: $3,750 | Support: $3,650",
+  "action": "Rally attempted toward EMA stack, rejected at supply",
+  "outcome": "HIT",
+  "notes": "Head and Shoulders pattern in play. Patience over participation"
+  },
+  {
+  "date": "Dec 14, 2026",
+  "bias": "MACRO BEARISH - TACTICAL BEARISH",
+  "levels": "Resistance: $3,750 | Support: $3,650",
+  "action": "Consolidation | bearish continuation",
+  "outcome": "HIT",
+  "notes": "MARKET Open. Chain Still Incomplete. Asian Session high at $3,825"
+  },
+  {
+  "date": "Dec 13, 2026",
+  "bias": "MACRO BEARISH - TACTICAL BEARISH",
+  "levels": "Resistance: $4,149 | Support: $3,426",
+  "action": "Consolidation | bearish continuation",
+  "outcome": "HIT",
+  "notes": "MARKET OPENS"
+  },
+  {
+  "date": "Dec 12, 2026",
+  "bias": "MACRO BEARISH - TACTICAL NEUTRAL",
+  "levels": "Resistance: $4,149 | Support: $3,426 | Golden Fib: $3873",
+  "action": "Consolidation | bearish continuation",
+  "outcome": "PARTIAL",
+  "notes": "MARKET CLOSED"
+  },
+  {
+  "date": "Dec 11, 2026",
+  "bias": "MACRO BEARISH - TACTICAL BEARISH",
+  "levels": "Resistance: $3,850 | Support: $3,426",
+  "action": "Rally attempted toward EMA stack, rejected at supply",
+  "outcome": "HIT",
+  "notes": "Bearish Harmonic BAT Pattern formed. D leg complete. Patience over participation"
+  },
+  {
+  "date": "Dec 10, 2026",
+  "bias": "MACRO BEARISH - TACTICAL BEARISH",
+  "levels": "Resistance: $4,150 | Support: $3,426 | Golden Fib: $3873",
+  "action": "Consolidation | bearish continuation",
+  "outcome": "HIT",
+  "notes": "Bearish Harmonic BAT Pattern formed. D leg complete. Asian Session high at $3,825 liquidity sweep"
+  },
+  {
+  "date": "Dec 9, 2026",
+  "bias": "MACRO BEARISH - TACTICAL BEARISH",
+  "levels": "Resistance: $4,150 | Support: $3,426 | Golden Fib: $3873",
+  "action": "Rally attempted toward EMA stack, rejected at supply",
+    "outcome": "HIT",
+    "notes": "Arrow 3 (Golden Zone Patience) validated. Rally failed at institutional resistance. Asian Session high at $3,825"
+  },
+  {
   "date": "Dec 8, 2026",
   "bias": "MACRO BEARISH - TACTICAL NEUTRAL",
   "levels": "Resistance: $4,149 | Support: $3,426 | Golden Fib: $3873",
