@@ -1,11 +1,27 @@
   [    
   {
+    "date": "Dec 18, 2026",
+    "bias": "MACRO BEARISH - TACTICAL BEARISH",
+    "levels": "Resistance: $3,854 | Support: $3,426",
+    "action": "Price is below the EMA stack",
+    "outcome": "PARTIAL",
+    "notes": "Head and Shoulders pattern in play. Neckline not broken."
+  },
+  {
+    "date": "Dec 17, 2026",
+    "bias": "MACRO BEARISH - TACTICAL BEARISH",
+    "levels": "Resistance: $3,854 | Support: $3,426",
+    "action": "Price is below the EMA stack",
+    "outcome": "HIT",
+    "notes": "Head and Shoulders pattern in play. Neckline not broken."
+  },    
+  {
     "date": "Dec 16, 2026",
     "bias": "MACRO BEARISH - TACTICAL BEARISH",
     "levels": "Resistance: $3,750 | Support: $3,650",
     "action": "Price is below the EMA stack",
     "outcome": "HIT",
-    "notes": "Head and Shoulders complete"
+    "notes": "Head and Shoulders pattern in play. Neckline not broken."
   },
   {
     "date": "Dec 15, 2026",
