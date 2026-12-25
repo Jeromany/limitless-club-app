@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-24T21:49:10.796654+00:00",
+  "timestamp": "2026-12-25T02:00:37.479019+00:00",
   "source": "TwelveData spot",
   "gold": {
-    "currentPrice": 3636.84,
-    "priceChangePercent": -0.0,
+    "currentPrice": 3639.74,
+    "priceChangePercent": 0.08,
     "support": 3426.73,
     "resistance": 3857.91,
     "fib618": 3693.2,
-    "ema20": 3674.24,
-    "ema50": 3802.84,
-    "rsi14": 43.99,
+    "ema20": 3674.52,
+    "ema50": 3802.95,
+    "rsi14": 44.27,
     "bias": "bearish",
     "tacticalBias": "bearish",
     "macroTarget": 3200.0,
-    "analysis": "Macro outlook remains bearish, with the long\u2011term structural view targeting the $"
+    "analysis": "Morning Briefing: The macro outlook remains bearish, targeting"
   }
 }
