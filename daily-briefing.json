@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-25T21:48:26.706258+00:00",
+  "timestamp": "2026-12-26T01:56:43.105722+00:00",
   "source": "TwelveData spot",
   "gold": {
-    "currentPrice": 3639.73,
+    "currentPrice": 3639.7,
     "priceChangePercent": 0.0,
     "support": 3426.73,
     "resistance": 3854.64,
     "fib618": 3691.18,
     "ema20": 3671.19,
     "ema50": 3796.75,
-    "rsi14": 44.26,
+    "rsi14": 44.25,
     "bias": "bearish",
     "tacticalBias": "bearish",
     "macroTarget": 3200.0,
