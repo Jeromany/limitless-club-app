@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-29T04:04:48.676144+00:00",
+  "timestamp": "2026-12-29T19:23:18.193700+00:00",
   "source": "TwelveData spot",
   "gold": {
-    "currentPrice": 3609.63,
-    "priceChangePercent": 0.52,
+    "currentPrice": 3543.04,
+    "priceChangePercent": -1.33,
     "support": 3426.73,
     "resistance": 3854.64,
     "fib618": 3691.18,
-    "ema20": 3655.4,
-    "ema50": 3768.62,
-    "rsi14": 42.42,
+    "ema20": 3649.05,
+    "ema50": 3766.01,
+    "rsi14": 36.45,
     "bias": "bearish",
     "tacticalBias": "bearish",
     "macroTarget": 3200.0,
-    "analysis": "Morning Briefing:  \nThe macro stance remains bearish, targeting"
+    "analysis": "Morning Briefing:"
   }
 }
