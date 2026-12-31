@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-30T23:29:30.275075+00:00",
+  "timestamp": "2026-12-31T02:03:37.764199+00:00",
   "source": "TwelveData spot",
   "gold": {
-    "currentPrice": 3522.6,
-    "priceChangePercent": 0.04,
-    "support": 3513.83,
+    "currentPrice": 3534.23,
+    "priceChangePercent": 0.37,
+    "support": 3509.26,
     "resistance": 3854.64,
-    "fib618": 3724.45,
-    "ema20": 3625.95,
-    "ema50": 3751.1,
-    "rsi14": 35.02,
+    "fib618": 3722.7,
+    "ema20": 3627.06,
+    "ema50": 3751.55,
+    "rsi14": 36.58,
     "bias": "bearish",
     "tacticalBias": "bearish",
     "macroTarget": 3200.0,
-    "analysis": "Macro thesis remains bearish toward the $3200.0 structural target. Tactically, price is testing support at $3513.83, with the 61.8% Fib at $3724.45 as the key pivot. Live AI commentary is syncing; rely on structural levels until the next pulse."
+    "analysis": "Macro thesis remains bearish toward the $3200.0 structural target. Tactically, price is rotating between $3509.26 support and $3854.64 resistance, with the 61.8% Fib at $3722.7 as the key pivot. Live AI commentary is syncing; rely on structural levels until the next pulse."
   }
 }
